@@ -62,6 +62,14 @@ void InstancePlaceholder::_get_property_list(List<PropertyInfo> *p_list) const {
 	}
 }
 
+InstancePlaceholder* InstancePlaceholder::create_placeholder(const String& p_name)
+{
+	ERR_FAIL_COND_V(!ResourceLoader::exists(p_name), nullptr);
+	InstancePlaceholder* placeholder = memnew(InstancePlaceholder);
+	placeholder->path = p_name;
+	return placeholder;
+}
+
 void InstancePlaceholder::set_instance_path(const String &p_name) {
 	path = p_name;
 }
@@ -248,6 +256,8 @@ Dictionary InstancePlaceholder::get_stored_values(bool p_with_order) {
 }
 
 void InstancePlaceholder::_bind_methods() {
+	ClassDB::bind_static_method("InstancePlaceholder", D_METHOD("create_placeholder", "path"), InstancePlaceholder::create_placeholder);
+
 	ClassDB::bind_method(D_METHOD("get_stored_values", "with_order"), &InstancePlaceholder::get_stored_values, DEFVAL(false));
 	ClassDB::bind_method(D_METHOD("create_instance", "replace", "custom_scene"), &InstancePlaceholder::create_instance, DEFVAL(false), DEFVAL(Variant()));
 	ClassDB::bind_method(D_METHOD("get_instance_path"), &InstancePlaceholder::get_instance_path);

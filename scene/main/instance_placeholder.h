@@ -57,6 +57,8 @@ protected:
 	static void _bind_methods();
 
 public:
+	static InstancePlaceholder* create_placeholder(const String &p_name);
+
 	void set_instance_path(const String &p_name);
 	String get_instance_path() const;
 
