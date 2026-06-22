@@ -159,6 +159,8 @@ class GridMap : public Node3D {
 	uint32_t collision_mask = 1;
 	real_t collision_priority = 1.0;
 	Ref<PhysicsMaterial> physics_material;
+	bool enable_debug_fill = true;
+	Color debug_color = Color(0.0f, 0.0f, 0.0f, 0.0f);
 #endif // PHYSICS_3D_DISABLED
 	bool bake_navigation = false;
 	RID map_override;
@@ -256,6 +258,12 @@ public:
 
 	void set_collision_priority(real_t p_priority);
 	real_t get_collision_priority() const;
+
+	bool get_enable_debug_fill() const;
+	void set_enable_debug_fill(bool p_enable_debug_fill);
+
+	Color get_debug_color() const;
+	void set_debug_color(Color p_debug_color);
 
 	void set_physics_material(Ref<PhysicsMaterial> p_material);
 	Ref<PhysicsMaterial> get_physics_material() const;

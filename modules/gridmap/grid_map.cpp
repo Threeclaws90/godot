@@ -216,6 +216,28 @@ real_t GridMap::get_collision_priority() const {
 	return collision_priority;
 }
 
+bool GridMap::get_enable_debug_fill() const
+{
+	return enable_debug_fill;
+}
+
+void GridMap::set_enable_debug_fill(bool p_enable_debug_fill)
+{
+	enable_debug_fill = p_enable_debug_fill;
+	_recreate_octant_data();
+}
+
+Color GridMap::get_debug_color() const
+{
+	return debug_color;
+}
+
+void GridMap::set_debug_color(Color p_debug_color)
+{
+	debug_color = p_debug_color;
+	_recreate_octant_data();
+}
+
 void GridMap::set_physics_material(Ref<PhysicsMaterial> p_material) {
 	physics_material = p_material;
 	_update_physics_bodies_characteristics();
@@ -812,7 +834,9 @@ bool GridMap::_octant_update(const OctantKey &p_key) {
 
 		Vector<Color> colors;
 		colors.resize(col_debug.size());
-		if (st) {
+		if (debug_color != Color(0.0f, 0.0f, 0.0f, 0.0f)) {
+			colors.fill(debug_color);
+		} else if (st) {
 			colors.fill(st->get_debug_collisions_color());
 		}
 
@@ -824,6 +848,9 @@ bool GridMap::_octant_update(const OctantKey &p_key) {
 		RS::get_singleton()->mesh_add_surface_from_arrays(g.collision_debug, RS::PRIMITIVE_LINES, arr);
 		if (st) {
 			RS::get_singleton()->mesh_surface_set_material(g.collision_debug, 0, st->get_debug_collision_material()->get_rid());
+			if (enable_debug_fill) {
+
+			}
 		}
 	}
 #endif // PHYSICS_3D_DISABLED
@@ -1189,6 +1216,13 @@ void GridMap::_bind_methods() {
 
 	ClassDB::bind_method(D_METHOD("set_physics_material", "material"), &GridMap::set_physics_material);
 	ClassDB::bind_method(D_METHOD("get_physics_material"), &GridMap::get_physics_material);
+
+	ClassDB::bind_method(D_METHOD("set_debug_color", "value"), &GridMap::set_debug_color);
+	ClassDB::bind_method(D_METHOD("get_debug_color"), &GridMap::get_debug_color);
+
+	ClassDB::bind_method(D_METHOD("set_enable_debug_fill", "value"), &GridMap::set_enable_debug_fill);
+	ClassDB::bind_method(D_METHOD("get_enable_debug_fill"), &GridMap::get_enable_debug_fill);
+
 #endif // PHYSICS_3D_DISABLED
 
 	ClassDB::bind_method(D_METHOD("set_bake_navigation", "bake_navigation"), &GridMap::set_bake_navigation);
@@ -1260,6 +1294,8 @@ void GridMap::_bind_methods() {
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "collision_layer", PROPERTY_HINT_LAYERS_3D_PHYSICS), "set_collision_layer", "get_collision_layer");
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "collision_mask", PROPERTY_HINT_LAYERS_3D_PHYSICS), "set_collision_mask", "get_collision_mask");
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "collision_priority"), "set_collision_priority", "get_collision_priority");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "debug_color", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_STORAGE), "set_debug_color", "get_debug_color");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "debug_fill", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_STORAGE), "set_enable_debug_fill", "get_enable_debug_fill");
 #endif // PHYSICS_3D_DISABLED
 	ADD_GROUP("Navigation", "");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "bake_navigation"), "set_bake_navigation", "is_baking_navigation");
