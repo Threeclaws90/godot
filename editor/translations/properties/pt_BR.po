@@ -865,6 +865,9 @@ msgstr "Big Endian"
 msgid "Blocking Mode Enabled"
 msgstr "Modo de Bloqueio Ativado"
 
+msgid "Connection"
+msgstr "Conexão"
+
 msgid "Read Chunk Size"
 msgstr "Tamanho do Chunk de Leitura"
 
@@ -1054,12 +1057,6 @@ msgstr "Deslocamento Final"
 msgid "Easing"
 msgstr "Suavização"
 
-msgid "Asset Library"
-msgstr "Biblioteca de Recursos"
-
-msgid "Available URLs"
-msgstr "URLs disponíveis"
-
 msgid "Debug Adapter"
 msgstr "Adaptador de Depurador"
 
@@ -1170,6 +1167,9 @@ msgstr "Exportar Apenas Projeto"
 
 msgid "Delete Old Export Files Unconditionally"
 msgstr "Excluir Arquivos de Exportação Antigos Incondicionalmente"
+
+msgid "Camera"
+msgstr "Câmera"
 
 msgid "Plugins"
 msgstr "Plugins"
@@ -1585,6 +1585,9 @@ msgstr "Nome da Raiz"
 msgid "Root Script"
 msgstr "Script Raíz"
 
+msgid "Mesh Library"
+msgstr "Biblioteca de Malhas"
+
 msgid "Apply Root Scale"
 msgstr "Aplicar Escala da Raiz"
 
@@ -1813,6 +1816,12 @@ msgstr "Saturação"
 msgid "Color Map"
 msgstr "Mapa de Cores"
 
+msgid "Fix Alpha Border"
+msgstr "Corrigir Borda do Alpha"
+
+msgid "Premult Alpha"
+msgstr "Pré-Multiplicar Alpha"
+
 msgid "Normal Map"
 msgstr "Mapa Normal"
 
@@ -1839,12 +1848,6 @@ msgstr "Azul"
 
 msgid "Alpha"
 msgstr "Alfa"
-
-msgid "Fix Alpha Border"
-msgstr "Corrigir Borda do Alpha"
-
-msgid "Premult Alpha"
-msgstr "Pré-Multiplicar Alpha"
 
 msgid "Normal Map Invert Y"
 msgstr "Inverter Y do Mapa Normal"
@@ -2057,8 +2060,35 @@ msgstr "Cores dos Gizmos"
 msgid "Particles Emission Shape"
 msgstr "Forma de Emissão de Partículas"
 
+msgid "Mesh"
+msgstr "Malha"
+
+msgid "Mesh Transform"
+msgstr "Transformação da Malha"
+
+msgid "Mesh Cast Shadow"
+msgstr "Malha Produz Sombra"
+
+msgid "Shapes"
+msgstr "Formas"
+
+msgid "Navigation Mesh"
+msgstr "Malha de Navegação"
+
+msgid "Navigation Mesh Transform"
+msgstr "Transformação da Malha de Navegação"
+
+msgid "Navigation Layers"
+msgstr "Camadas da Navegação"
+
+msgid "Preview"
+msgstr "Visualização"
+
 msgid "Interface"
 msgstr "Interface"
+
+msgid "Localization"
+msgstr "Localização"
 
 msgid "Editor Language"
 msgstr "Idioma do Editor"
@@ -2066,8 +2096,14 @@ msgstr "Idioma do Editor"
 msgid "Use Threads"
 msgstr "Usar Threads"
 
+msgid "Available URLs"
+msgstr "URLs disponíveis"
+
 msgid "Localize Settings"
 msgstr "Traduzir Configurações"
+
+msgid "Docks"
+msgstr "Abas"
 
 msgid "Dock Tab Style"
 msgstr "Estilo de Aba no Dock"
@@ -2078,6 +2114,9 @@ msgstr "Estilo de Aba no Painel Inferior"
 msgid "UI Layout Direction"
 msgstr "Direção do Layout da UI"
 
+msgid "Appearance"
+msgstr "Aparência"
+
 msgid "Display Scale"
 msgstr "Escala de Exibição"
 
@@ -2087,14 +2126,14 @@ msgstr "Escala de Exibição Personalizada"
 msgid "Editor Screen"
 msgstr "Tela do Editor"
 
+msgid "Input"
+msgstr "Entrada"
+
 msgid "Tablet Driver"
 msgstr "Driver de Tablet"
 
 msgid "Project Manager Screen"
 msgstr "Tela do Gerenciador de Projetos"
-
-msgid "Connection"
-msgstr "Conexão"
 
 msgid "Check for Updates"
 msgstr "Verifique se há atualizações"
@@ -2153,6 +2192,9 @@ msgstr "Fonte do Código"
 msgid "Dragging Hover Wait Seconds"
 msgstr "Arrastar, passar o cursor, aguardar segundos"
 
+msgid "Behavior"
+msgstr "Comportamento"
+
 msgid "Separate Distraction Mode"
 msgstr "Modo Sem Distrações Separado"
 
@@ -2198,14 +2240,8 @@ msgstr "Atualizar Continuamente"
 msgid "Collapse Main Menu"
 msgstr "Recolher menu principal"
 
-msgid "Show Scene Tree Root Selection"
-msgstr "Mostrar Seleção de Raiz em Novas Cenas"
-
 msgid "Derive Script Globals by Name"
 msgstr "Obter Globais de Script pelo Nome"
-
-msgid "Docks"
-msgstr "Abas"
 
 msgid "Scene Tree"
 msgstr "Árvore da Cena"
@@ -2540,9 +2576,6 @@ msgstr "Lista de Avisos"
 msgid "Notice List"
 msgstr "Lista de Observações"
 
-msgid "Appearance"
-msgstr "Aparência"
-
 msgid "Enable Inline Color Picker"
 msgstr "Ativar seletor de cores embutido"
 
@@ -2620,9 +2653,6 @@ msgstr "Indicar Espaços"
 
 msgid "Line Spacing"
 msgstr "Separação de Linha"
-
-msgid "Behavior"
-msgstr "Comportamento"
 
 msgid "Empty Selection Clipboard"
 msgstr "Copiar Sem Seleção"
@@ -2833,9 +2863,6 @@ msgstr "AABB"
 
 msgid "Stream Player 3D"
 msgstr "Stream Player 3D"
-
-msgid "Camera"
-msgstr "Câmera"
 
 msgid "Decal"
 msgstr "Decalques"
@@ -3269,6 +3296,21 @@ msgstr "Habilitar TLS V 1"
 msgid "Remote Host"
 msgstr "Hospedeiro Remoto"
 
+msgid "Language Server"
+msgstr "Servidor de Linguagem"
+
+msgid "Enable Smart Resolve"
+msgstr "Habilitar Resolução Inteligente"
+
+msgid "Show Native Symbols in Editor"
+msgstr "Exibir Símbolos Nativos no Editor"
+
+msgid "Use Thread"
+msgstr "Utilizar Thread"
+
+msgid "Poll Limit (µsec)"
+msgstr "Limite de Polling (µseg)"
+
 msgid "Debugger"
 msgstr "Depurador"
 
@@ -3307,9 +3349,6 @@ msgstr "Caminho da Chave Pública SSH"
 
 msgid "SSH Private Key Path"
 msgstr "Caminho da Chave Privada SSH"
-
-msgid "Input"
-msgstr "Entrada"
 
 msgid "Buffering"
 msgstr "Buffers"
@@ -3851,9 +3890,6 @@ msgstr "Prioridade de Colisão"
 msgid "Flip Faces"
 msgstr "Inverter Faces"
 
-msgid "Mesh"
-msgstr "Malha"
-
 msgid "Material"
 msgstr "Material"
 
@@ -4087,21 +4123,6 @@ msgstr "Obter o padrão do nó sem Onready"
 
 msgid "Onready With Export"
 msgstr "Pronto para exportação"
-
-msgid "Language Server"
-msgstr "Servidor de Linguagem"
-
-msgid "Enable Smart Resolve"
-msgstr "Habilitar Resolução Inteligente"
-
-msgid "Show Native Symbols in Editor"
-msgstr "Exibir Símbolos Nativos no Editor"
-
-msgid "Use Thread"
-msgstr "Utilizar Thread"
-
-msgid "Poll Limit (µsec)"
-msgstr "Limite de Polling (µseg)"
 
 msgid "Copyright"
 msgstr "Direitos Autorais"
@@ -4414,9 +4435,6 @@ msgstr "Envoltório S"
 
 msgid "Wrap T"
 msgstr "Envoltório T"
-
-msgid "Mesh Library"
-msgstr "Biblioteca de Malhas"
 
 msgid "Physics Material"
 msgstr "Material de Física"
@@ -4994,6 +5012,129 @@ msgstr "IGD Nosso Endereço"
 msgid "IGD Status"
 msgstr "Status do IGD"
 
+msgid "Output Port for Preview"
+msgstr "Porta de Saída para Visualização"
+
+msgid "Modes"
+msgstr "Modos"
+
+msgid "Flags"
+msgstr "Flags"
+
+msgid "Stencil"
+msgstr "Estêncil"
+
+msgid "Reference"
+msgstr "Referência"
+
+msgid "Stencil Modes"
+msgstr "Modos de Estampa"
+
+msgid "Stencil Flags"
+msgstr "Flags de Estampa"
+
+msgid "Input Name"
+msgstr "Nome de Entrada"
+
+msgid "Parameter Name"
+msgstr "Nome do Parâmetro"
+
+msgid "Qualifier"
+msgstr "Qualificador"
+
+msgid "Instance Index"
+msgstr "Índice de Instância"
+
+msgid "Tint Color Enabled"
+msgstr "Cor de Frame Habilitada"
+
+msgid "Tint Color"
+msgstr "Cor de Frame"
+
+msgid "Autoshrink"
+msgstr "Auto Encolher"
+
+msgid "Expression"
+msgstr "Expressão"
+
+msgid "Varying Name"
+msgstr "Nome do Varying"
+
+msgid "Varying Type"
+msgstr "Tipo do Varying"
+
+msgid "Op Type"
+msgstr "Tipo de Op."
+
+msgid "Constant"
+msgstr "Constante"
+
+msgid "Source"
+msgstr "Fonte"
+
+msgid "Texture Type"
+msgstr "Tipo de Textura"
+
+msgid "Texture Array"
+msgstr "Array de Textura"
+
+msgid "Cube Map"
+msgstr "Mapa de Cubo"
+
+msgid "Operator"
+msgstr "Operador"
+
+msgid "Function"
+msgstr "Função"
+
+msgid "Hint"
+msgstr "Dica"
+
+msgid "Step"
+msgstr "Incremento"
+
+msgid "Default Value Enabled"
+msgstr "Valor Padrão Habilitado"
+
+msgid "Default Value"
+msgstr "Valor Padrão"
+
+msgid "Enum Names"
+msgstr "Nomes de Enum"
+
+msgid "Color Default"
+msgstr "Cor Padrão"
+
+msgid "Texture Filter"
+msgstr "Filtro de Textura"
+
+msgid "Texture Repeat"
+msgstr "Repetir Textura"
+
+msgid "Texture Source"
+msgstr "Fonte de Textura"
+
+msgid "Condition"
+msgstr "Condição"
+
+msgid "Billboard Type"
+msgstr "Tipo de Billboard"
+
+msgid "Keep Scale"
+msgstr "Manter Escala"
+
+msgid "Mode 2D"
+msgstr "Modo 2D"
+
+msgid "Use All Surfaces"
+msgstr "Usar Todas as Superfícies"
+
+msgid "Surface Index"
+msgstr "Índice de Superfície"
+
+msgid "Degrees Mode"
+msgstr "Modo de Graus"
+
 msgid "WebRTC"
 msgstr "WebRTC"
 
@@ -5092,6 +5233,9 @@ msgstr "Usar Wi-Fi para Depuração Remota"
 
 msgid "Wi-Fi Remote Debug Host"
 msgstr "Hospedeiro de Depuração Remota por Wi-Fi"
+
+msgid "Background Color"
+msgstr "Cor de Fundo"
 
 msgid "Launcher Icons"
 msgstr "Ícones de Launcher"
@@ -5216,9 +5360,6 @@ msgstr "Suporta Grande"
 msgid "Support Xlarge"
 msgstr "Suporta Extra-grande"
 
-msgid "Background Color"
-msgstr "Cor de Fundo"
-
 msgid "User Data Backup"
 msgstr "Backup de Dados do Usuário"
 
@@ -5230,15 +5371,6 @@ msgstr "Linha de Comando"
 
 msgid "Extra Args"
 msgstr "Argumentos Extra"
-
-msgid "APK Expansion"
-msgstr "Expansão APK"
-
-msgid "Salt"
-msgstr "Sal"
-
-msgid "Public Key"
-msgstr "Chave Pública"
 
 msgid "Permissions"
 msgstr "Permissões"
@@ -6143,9 +6275,6 @@ msgstr "Distância Mínima do Alvo"
 msgid "Path Max Distance"
 msgstr "Máx. Distância do Caminho"
 
-msgid "Navigation Layers"
-msgstr "Camadas da Navegação"
-
 msgid "Pathfinding Algorithm"
 msgstr "Algoritmo de Pathfinding"
 
@@ -6877,9 +7006,6 @@ msgstr "Determinístico"
 msgid "Pixel Size"
 msgstr "Tamanho de Pixel"
 
-msgid "Flags"
-msgstr "Flags"
-
 msgid "Billboard"
 msgstr "Billboard"
 
@@ -6909,9 +7035,6 @@ msgstr "Modo de Anti Serrilhamento do Alfa"
 
 msgid "Alpha Antialiasing Edge"
 msgstr "Borda de Anti Serrilhamento do Alfa"
-
-msgid "Texture Filter"
-msgstr "Filtro de Textura"
 
 msgid "Render Priority"
 msgstr "Prioridade de Desenho"
@@ -7203,9 +7326,6 @@ msgstr "Manter Velocidade Y"
 
 msgid "NavigationMesh"
 msgstr "NavigationMesh"
-
-msgid "Navigation Mesh"
-msgstr "Malha de Navegação"
 
 msgid "Quaternion"
 msgstr "Quatérnio"
@@ -7831,12 +7951,6 @@ msgstr "Modo de Troca"
 msgid "Advance"
 msgstr "Avanço"
 
-msgid "Condition"
-msgstr "Condição"
-
-msgid "Expression"
-msgstr "Expressão"
-
 msgid "State Machine Type"
 msgstr "Tipo de Máquina de Estado"
 
@@ -8053,14 +8167,11 @@ msgstr "Tamanhos de Fonte"
 msgid "Styles"
 msgstr "Estilos"
 
-msgid "Clip Contents"
-msgstr "Cortar Conteúdo"
-
 msgid "Custom Minimum Size"
 msgstr "Mín. Tamanho Personalizado"
 
-msgid "Layout Direction"
-msgstr "Direção do Layout"
+msgid "Clip Contents"
+msgstr "Cortar Conteúdo"
 
 msgid "Layout Mode"
 msgstr "Modo de Layout"
@@ -8089,11 +8200,11 @@ msgstr "Dimensionamento do Contêiner"
 msgid "Stretch Ratio"
 msgstr "Taxa de Estiramento"
 
-msgid "Localization"
-msgstr "Localização"
-
 msgid "Localize Numeral System"
 msgstr "Localizar Sistema Numérico"
+
+msgid "Layout Direction"
+msgstr "Direção do Layout"
 
 msgid "Tooltip"
 msgstr "Dica de Ferramenta"
@@ -8322,12 +8433,6 @@ msgstr "Margem de Encolhimento"
 
 msgid "Drag Margin"
 msgstr "Margem de Arrasto"
-
-msgid "Tint Color Enabled"
-msgstr "Cor de Frame Habilitada"
-
-msgid "Tint Color"
-msgstr "Cor de Frame"
 
 msgid "Ignore Invalid Connection Type"
 msgstr "Ignorar Tipo de Conexão Inválida"
@@ -8569,9 +8674,6 @@ msgstr "Mín. Valor"
 msgid "Max Value"
 msgstr "Máx. Valor"
 
-msgid "Step"
-msgstr "Incremento"
-
 msgid "Page"
 msgstr "Página"
 
@@ -8793,9 +8895,6 @@ msgstr "Posição das Abas"
 
 msgid "Tabs Visible"
 msgstr "Abas Visíveis"
-
-msgid "All Tabs in Front"
-msgstr "Todas as Abas na Frente"
 
 msgid "Use Hidden Tabs for Min Size"
 msgstr "Usar Abas Escondidas no Tamanho Mínimo"
@@ -9050,9 +9149,6 @@ msgstr "Dica de Depuração de Navegação"
 msgid "Multiplayer Poll"
 msgstr "Registrador Multiplayer"
 
-msgid "Shapes"
-msgstr "Formas"
-
 msgid "Shape Color"
 msgstr "Cor da Forma"
 
@@ -9271,6 +9367,9 @@ msgstr "Substituir Tamanho 2D"
 
 msgid "Size 2D Override Stretch"
 msgstr "Substituir Esticamento de Tamanho 2D"
+
+msgid "View Count"
+msgstr "Número de Visualizações"
 
 msgid "Render Target"
 msgstr "Alvo do Renderizador"
@@ -9590,18 +9689,6 @@ msgstr "Dados do Mapa"
 msgid "Item"
 msgstr "Item"
 
-msgid "Mesh Transform"
-msgstr "Transformação da Malha"
-
-msgid "Mesh Cast Shadow"
-msgstr "Malha Produz Sombra"
-
-msgid "Navigation Mesh Transform"
-msgstr "Transformação da Malha de Navegação"
-
-msgid "Preview"
-msgstr "Visualização"
-
 msgid "Add UV2"
 msgstr "Adicionar UV2"
 
@@ -9892,9 +9979,6 @@ msgstr "FOV Personalizado"
 
 msgid "Ambient Light"
 msgstr "Luz Ambiente"
-
-msgid "Source"
-msgstr "Fonte"
 
 msgid "Sky Contribution"
 msgstr "Contribuição do Céu"
@@ -10202,9 +10286,6 @@ msgstr "Metálico"
 msgid "Texture Channel"
 msgstr "Canal de Textura"
 
-msgid "Operator"
-msgstr "Operador"
-
 msgid "On UV2"
 msgstr "Usar UV2"
 
@@ -10289,9 +10370,6 @@ msgstr "Não Receber Sombras"
 msgid "Shadow to Opacity"
 msgstr "Sombra para Opacidade"
 
-msgid "Keep Scale"
-msgstr "Manter Escala"
-
 msgid "Particles Anim"
 msgstr "Animação de Partículas"
 
@@ -10334,14 +10412,8 @@ msgstr "MSDF"
 msgid "Pixel Range"
 msgstr "Intervalo de Pixel"
 
-msgid "Stencil"
-msgstr "Estêncil"
-
 msgid "Compare"
 msgstr "Comparar"
-
-msgid "Reference"
-msgstr "Referência"
 
 msgid "Outline Thickness"
 msgstr "Espessura do Contorno"
@@ -10660,93 +10732,6 @@ msgstr "Tamanho de Fonte Padrão"
 
 msgid "File"
 msgstr "Arquivo"
-
-msgid "Output Port for Preview"
-msgstr "Porta de Saída para Visualização"
-
-msgid "Modes"
-msgstr "Modos"
-
-msgid "Stencil Modes"
-msgstr "Modos de Estampa"
-
-msgid "Stencil Flags"
-msgstr "Flags de Estampa"
-
-msgid "Input Name"
-msgstr "Nome de Entrada"
-
-msgid "Parameter Name"
-msgstr "Nome do Parâmetro"
-
-msgid "Qualifier"
-msgstr "Qualificador"
-
-msgid "Instance Index"
-msgstr "Índice de Instância"
-
-msgid "Autoshrink"
-msgstr "Auto Encolher"
-
-msgid "Varying Name"
-msgstr "Nome do Varying"
-
-msgid "Varying Type"
-msgstr "Tipo do Varying"
-
-msgid "Op Type"
-msgstr "Tipo de Op."
-
-msgid "Constant"
-msgstr "Constante"
-
-msgid "Texture Type"
-msgstr "Tipo de Textura"
-
-msgid "Texture Array"
-msgstr "Array de Textura"
-
-msgid "Cube Map"
-msgstr "Mapa de Cubo"
-
-msgid "Function"
-msgstr "Função"
-
-msgid "Hint"
-msgstr "Dica"
-
-msgid "Default Value Enabled"
-msgstr "Valor Padrão Habilitado"
-
-msgid "Default Value"
-msgstr "Valor Padrão"
-
-msgid "Enum Names"
-msgstr "Nomes de Enum"
-
-msgid "Color Default"
-msgstr "Cor Padrão"
-
-msgid "Texture Repeat"
-msgstr "Repetir Textura"
-
-msgid "Texture Source"
-msgstr "Fonte de Textura"
-
-msgid "Billboard Type"
-msgstr "Tipo de Billboard"
-
-msgid "Mode 2D"
-msgstr "Modo 2D"
-
-msgid "Use All Surfaces"
-msgstr "Usar Todas as Superfícies"
-
-msgid "Surface Index"
-msgstr "Índice de Superfície"
-
-msgid "Degrees Mode"
-msgstr "Modo de Graus"
 
 msgid "Font Pressed Color"
 msgstr "Cor da Fonte Pressionado"
@@ -11972,9 +11957,6 @@ msgstr "Tamanho da Sala"
 msgid "High-pass"
 msgstr "High-pass"
 
-msgid "Tap Back Pos"
-msgstr "Tap Posição Traseira"
-
 msgid "Pan Pullout"
 msgstr "Retirada de Pan"
 
@@ -12670,9 +12652,6 @@ msgstr "Tamanho Interno"
 
 msgid "Target Size"
 msgstr "Tamanho Alvo"
-
-msgid "View Count"
-msgstr "Número de Visualizações"
 
 msgid "Default Font Antialiasing"
 msgstr "Antisserrilhado de Fonte Padrão"

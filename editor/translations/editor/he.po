@@ -704,8 +704,11 @@ msgstr "בדיד"
 msgid "Capture"
 msgstr "לכידה"
 
-msgid "Blend:"
-msgstr "מזג:"
+msgid "Sync"
+msgstr "סנכרון"
+
+msgid "Position"
+msgstr "מיקום"
 
 msgid "Value"
 msgstr "ערך"
@@ -753,9 +756,6 @@ msgstr "היפוך"
 
 msgid "Clear"
 msgstr "ניקוי"
-
-msgid "Library Name:"
-msgstr "שם הספרייה:"
 
 msgid "Animation name can't be empty."
 msgstr "שם ההנפשה לא יכול להיות ריק."
@@ -820,9 +820,6 @@ msgstr "שינוי שם ספריית הנפשה: %s"
 msgid "Rename Animation: %s"
 msgstr "שינוי שם ההנפשה: %s"
 
-msgid "Animation Name:"
-msgstr "שם הנפשה:"
-
 msgid "No animation resource in clipboard!"
 msgstr "אין משאב הנפשה בלוח ההעתקה!"
 
@@ -880,8 +877,17 @@ msgstr "שמירת הנפשה למשאב על הדיסק."
 msgid "Remove animation from Library."
 msgstr "הסרת הנפשה מספרייה."
 
+msgid "Resource"
+msgstr "משאב"
+
+msgid "Storage"
+msgstr "אחסון"
+
 msgid "Edit Animation Libraries"
 msgstr "ערוך ספריות הנפשה"
+
+msgid "Library Name:"
+msgstr "שם הספרייה:"
 
 msgid "New Library"
 msgstr "ספרייה חדשה"
@@ -894,12 +900,6 @@ msgstr "טעינת ספרייה"
 
 msgid "Load animation library from disk."
 msgstr "טעינת ספריית הנפשות מדיסק."
-
-msgid "Resource"
-msgstr "משאב"
-
-msgid "Storage"
-msgstr "אחסון"
 
 msgid "Error:"
 msgstr "שגיאה:"
@@ -1003,6 +1003,9 @@ msgstr "הכללת גיזמו (3D)"
 msgid "Pin AnimationPlayer"
 msgstr "הצמדת AnimationPlayer"
 
+msgid "Animation Name:"
+msgstr "שם הנפשה:"
+
 msgid "Close"
 msgstr "סגירה"
 
@@ -1030,17 +1033,11 @@ msgstr "הוספת מעברון"
 msgid "Immediate"
 msgstr "מיידי"
 
-msgid "Sync"
-msgstr "סנכרון"
-
 msgid "At End"
 msgstr "בסוף"
 
 msgid "Travel"
 msgstr "טיול"
-
-msgid "No playback resource set at path: %s."
-msgstr "לא נקבע משאב לניגון בנתיב: %s."
 
 msgid "Node Removed"
 msgstr "הוסר מפרק"
@@ -1056,9 +1053,6 @@ msgstr "חיבור מפרקים."
 
 msgid "Remove selected node or transition."
 msgstr "הסרת מפרק או מעברון שנבחרו."
-
-msgid "Play Mode:"
-msgstr "מצב ניגון:"
 
 msgid "Animation Change Call"
 msgstr "שינוי קריאת הנפשה"
@@ -1246,9 +1240,6 @@ msgstr "הוסף מפתח רצועת שיטה"
 msgid "Method not found in object:"
 msgstr "שיטה לא נמצאה בעצם:"
 
-msgid "Position"
-msgstr "מיקום"
-
 msgid "Rotation"
 msgstr "צעד סיבוב"
 
@@ -1357,26 +1348,32 @@ msgstr "שורש"
 msgid "Path:"
 msgstr "נתיב:"
 
+msgid "Errors"
+msgstr "שגיאות"
+
 msgid "Author"
 msgstr "יוצר"
 
 msgid "License"
 msgstr "רישיון"
 
-msgid "Version:"
-msgstr "גרסה:"
-
-msgid "Contents:"
-msgstr "תוכן:"
-
-msgid "View Files"
-msgstr "הצגת קבצים"
-
-msgid "Description:"
-msgstr "תיאור:"
+msgid "Loading..."
+msgstr "בטעינה…"
 
 msgid "Download"
 msgstr "הורדה"
+
+msgid "Downloading..."
+msgstr "הורדה…"
+
+msgid "Install..."
+msgstr "התקנה..."
+
+msgid "Version:"
+msgstr "גרסה:"
+
+msgid "Description"
+msgstr "תיאור"
 
 msgid "Connection error, please try again."
 msgstr "שגיאת חיבור, אנא נסה שוב."
@@ -1435,9 +1432,6 @@ msgstr "התקבל:"
 msgid "Asset Download Error:"
 msgstr "שגיאת הורדת נכס:"
 
-msgid "Downloading..."
-msgstr "הורדה…"
-
 msgid "Resolving..."
 msgstr "מברר כתובת..."
 
@@ -1453,47 +1447,17 @@ msgstr "שגיאה בביצוע בקשה"
 msgid "Idle"
 msgstr "סרק"
 
-msgid "Install..."
-msgstr "התקנה..."
-
 msgid "Retry"
 msgstr "ניסיון חוזר"
 
 msgid "Download Error"
 msgstr "שגיאת הורדה"
 
-msgid "Recently Updated"
-msgstr "עודכן לאחרונה"
-
-msgid "Least Recently Updated"
-msgstr "הכי פחות מעודכן"
-
-msgid "Name (A-Z)"
-msgstr "שם (א-ת)"
-
-msgid "Name (Z-A)"
-msgstr "שם (ת-א)"
-
-msgid "License (A-Z)"
-msgstr "רישיון (א-ת)"
-
-msgid "License (Z-A)"
-msgstr "רישיון (ת-א)"
-
-msgid "Community"
-msgstr "קהילה"
-
-msgid "Testing"
-msgstr "בבדיקה"
-
-msgid "Loading..."
-msgstr "בטעינה…"
-
 msgid "All"
 msgstr "הכל"
 
-msgid "Install"
-msgstr "התקנה"
+msgid "No results for \"%s\"."
+msgstr "אין תוצאות עבור ”%s“."
 
 msgid "Import..."
 msgstr "ייבוא..."
@@ -1507,11 +1471,8 @@ msgstr "מיון:"
 msgid "Category:"
 msgstr "קטגוריה:"
 
-msgid "Site:"
-msgstr "אתר:"
-
-msgid "Support"
-msgstr "תמיכה"
+msgid "Licenses"
+msgstr "רישיונות"
 
 msgid "Assets ZIP File"
 msgstr "קובץ ZIP של נכסים"
@@ -1533,6 +1494,9 @@ msgstr "(וגם %s קבצים נוספים)"
 
 msgid "Success!"
 msgstr "הצלחה!"
+
+msgid "Install"
+msgstr "התקנה"
 
 msgid "Stop"
 msgstr "עצירה"
@@ -1741,9 +1705,6 @@ msgstr "מעבד"
 msgid "GPU"
 msgstr "מעבד גרפי"
 
-msgid "Errors"
-msgstr "שגיאות"
-
 msgid "Main Thread"
 msgstr "תהליכון ראשי"
 
@@ -1806,6 +1767,12 @@ msgstr "תבנית"
 
 msgid "Usage"
 msgstr "שימוש"
+
+msgid "Show in FileSystem"
+msgstr "הצגה בחלון הקבצים"
+
+msgid "View Owners..."
+msgstr "צפייה בבעלים…"
 
 msgid "Misc"
 msgstr "שונות"
@@ -1887,12 +1854,6 @@ msgstr "מחלקה זאת עלולה להשתנות או להיות מוסרת �
 
 msgid "Inherits:"
 msgstr "ירושה:"
-
-msgid "Inherited by:"
-msgstr "מוריש אל:"
-
-msgid "Description"
-msgstr "תיאור"
 
 msgid "There is currently no description for this class."
 msgstr "כרגע אין תיאור למחלקה זאת."
@@ -2003,9 +1964,6 @@ msgstr "אין תיאור זמין."
 msgid "Open"
 msgstr "פתיחה"
 
-msgid "Show in FileSystem"
-msgstr "הצגה בחלון הקבצים"
-
 msgid "Open in File Manager"
 msgstr "פתיחה במנהל הקבצים"
 
@@ -2106,9 +2064,6 @@ msgstr "מילות מפתח"
 msgid "Dock Position"
 msgstr "מיקום הפנל"
 
-msgid "Favorites:"
-msgstr "מועדפים:"
-
 msgid "View items as a grid of thumbnails."
 msgstr "הצג פריטים כרשת של תמונות ממוזערות."
 
@@ -2157,14 +2112,8 @@ msgstr "הרצה"
 msgid "Edit Dependencies..."
 msgstr "עריכת תלויות…"
 
-msgid "View Owners..."
-msgstr "צפייה בבעלים…"
-
 msgid "Reimport"
 msgstr "ייבוא מחדש"
-
-msgid "Show in File Manager"
-msgstr "הצגה במנהל הקבצים"
 
 msgid "New Folder..."
 msgstr "תיקייה חדשה…"
@@ -2197,6 +2146,9 @@ msgstr "הסרה מקבוצה"
 msgid "Name:"
 msgstr "שם:"
 
+msgid "Description:"
+msgstr "תיאור:"
+
 msgid "Rename"
 msgstr "שינוי שם"
 
@@ -2224,11 +2176,11 @@ msgstr "ייבוא בתור:"
 msgid "Preset"
 msgstr "תבנית"
 
-msgid "Failed to load resource."
-msgstr "טעינת המשאב נכשלה."
-
 msgid "Make Sub-Resources Unique"
 msgstr "הפוך משאבי משנה לייחודיים"
+
+msgid "Failed to load resource."
+msgstr "טעינת המשאב נכשלה."
 
 msgid "Inspector"
 msgstr "מפקח"
@@ -2257,11 +2209,11 @@ msgstr "פתיחת התיעוד"
 msgid "Error loading scene from %s"
 msgstr "שגיאה בטעינת סצינה מ-%s"
 
-msgid "Detach Script"
-msgstr "ניתוק סקריפט"
-
 msgid "This operation can't be done on the tree root."
 msgstr "פעולה זו לא יכולה להתבצע על שורש העץ."
+
+msgid "Detach Script"
+msgstr "ניתוק סקריפט"
 
 msgid "Duplicate Node(s)"
 msgstr "שכפול מפרק(ים)"
@@ -2420,11 +2372,11 @@ msgstr "תמונה ממוזערת…"
 msgid "Create New %s"
 msgstr "יצירת %s חדש"
 
-msgid "Filter Messages"
-msgstr "סינון הודעות"
-
 msgid "Clear Output"
 msgstr "ניקוי הפלט"
+
+msgid "Filter Messages"
+msgstr "סינון הודעות"
 
 msgid "Warnings"
 msgstr "אזהרות"
@@ -2443,9 +2395,6 @@ msgstr ""
 
 msgid "Spins when the editor window redraws."
 msgstr "מסתובב כאשר חלון העורך מצויר מחדש."
-
-msgid "Imported resources can't be saved."
-msgstr "לא ניתן לשמור משאבים מובאים."
 
 msgid ""
 "This resource can't be saved because it does not belong to the edited scene. "
@@ -2711,6 +2660,9 @@ msgstr "שמירת צילום מסך"
 msgid "Toggle Fullscreen"
 msgstr "הפעלה/ביטול של מסך מלא"
 
+msgid "Community"
+msgstr "קהילה"
+
 msgid "Report a Bug"
 msgstr "דיווח על תקלה (באג)"
 
@@ -2719,9 +2671,6 @@ msgstr "שליחת משוב על התיעוד"
 
 msgid "Open Script Editor"
 msgstr "פתיחת עורך סקריפטים"
-
-msgid "Open Asset Library"
-msgstr "פתיחת ספריית המשאבים"
 
 msgid "Open the next Editor"
 msgstr "פתיחת העורך הבא"
@@ -2837,35 +2786,6 @@ msgstr "בייצוא ארכיטקטורת 32 ביט, ה PCK המובנה לא י
 msgid "Plugin \"%s\" is not supported on \"%s\""
 msgstr "התוסף \"%s\" לא נתמך ב - \"%s\""
 
-msgid "Open the folder containing these templates."
-msgstr "פתיחת התיקייה המכילה את תבניות אלה."
-
-msgid "Uninstall these templates."
-msgstr "הסרת ההתקנה של תבניות אלה."
-
-msgid "Starting the download..."
-msgstr "מתחיל את ההורדה..."
-
-msgid "Error requesting URL:"
-msgstr "שגיאה בבקשת כתובת:"
-
-msgid "Request failed:"
-msgstr "הבקשה נכשלה:"
-
-msgid "Download complete; extracting templates..."
-msgstr "ההורדה הושלמה; מחלץ תבניות..."
-
-msgid "Cannot remove temporary file:"
-msgstr "לא ניתן להסיר קובץ זמני:"
-
-msgid ""
-"No download links found for this version. Direct download is only available "
-"for official releases."
-msgstr "לא נמצאו קישורי הורדה לגרסה זו. הורדה ישירה זמינה רק במהדורות הרשמיות."
-
-msgid "Downloading"
-msgstr "מוריד…"
-
 msgid "Invalid version.txt format inside the export templates file: %s."
 msgstr "תבנית ה־version.txt שגויה בתוך קובץ התבניות לייצוא: %s."
 
@@ -2877,15 +2797,6 @@ msgstr "ייבוא:"
 
 msgid "Export Template Manager"
 msgstr "מנהל ייצוא תבניות"
-
-msgid "Current Version:"
-msgstr "גרסה נוכחית:"
-
-msgid "Uninstall"
-msgstr "הסרה"
-
-msgid "Download and Install"
-msgstr "הורדה והתקנה"
 
 msgid "Runnable"
 msgstr "ניתן להרצה"
@@ -2904,9 +2815,6 @@ msgstr "ניהול תבניות ייצוא"
 
 msgid "Dependencies For:"
 msgstr "תלויות עבור:"
-
-msgid "Dependencies"
-msgstr "תלויות"
 
 msgid "Dependencies:"
 msgstr "תלויות:"
@@ -3034,8 +2942,8 @@ msgstr "שינוי הסוג של ”%s“"
 msgid "Change"
 msgstr "שינוי"
 
-msgid "No results for \"%s\"."
-msgstr "אין תוצאות עבור ”%s“."
+msgid "Favorites:"
+msgstr "מועדפים:"
 
 msgid "Recent:"
 msgstr "אחרונים:"
@@ -3128,9 +3036,6 @@ msgstr "כל הרכיבים"
 
 msgid "Components"
 msgstr "רכיבים"
-
-msgid "Licenses"
-msgstr "רישיונות"
 
 msgid "Expand Bottom Panel"
 msgstr "הרחבת הפאנל התחתון"
@@ -3271,12 +3176,6 @@ msgstr "ערוך טקסט:"
 msgid "Locale"
 msgstr "מקומי"
 
-msgid "Renaming layer %d:"
-msgstr "שינוי שכבה %d:"
-
-msgid "Rename layer"
-msgstr "שינוי שם שכבה"
-
 msgid "Layer %d"
 msgstr "שכבה %d"
 
@@ -3359,14 +3258,6 @@ msgid "Project Manager"
 msgstr "מנהל המיזמים"
 
 msgid ""
-"Get started by creating a new one,\n"
-"importing one that exists, or by downloading a project template from the "
-"Asset Library!"
-msgstr ""
-"התחל על ידי יצירת תבנית חדשה,\n"
-"ייבוא תבנית קיימת, או על ידי הורדת תבנית פרויקט מספריית הנכסים!"
-
-msgid ""
 "Can't run project: Assets need to be imported first.\n"
 "Please edit the project to trigger the initial import."
 msgstr ""
@@ -3402,19 +3293,11 @@ msgstr "נערך לאחרונה"
 msgid "Tags"
 msgstr "תגיות"
 
-msgid ""
-"Note: The Asset Library requires an online connection and involves sending "
-"data over the internet."
-msgstr "הערה: ספריית המשאבים צריכה חיבור לאינטרנט והיא כוללת שליחת מידע דרכו."
-
 msgid "Remove Missing"
 msgstr "הסרת פרויקטים חסרים"
 
 msgid "Donate"
 msgstr "תרומה"
-
-msgid "Asset Library"
-msgstr "ספריית המשאבים"
 
 msgid "Select a Folder to Scan"
 msgstr "בחירת תיקייה לסריקה"
@@ -3621,6 +3504,9 @@ msgstr "כמות:"
 msgid "Transform Aborted."
 msgstr "שינוי צורה הופסק."
 
+msgid "Rotating %s degrees."
+msgstr "הטיה של %s מעלות."
+
 msgid "Top View."
 msgstr "מבט על."
 
@@ -3638,9 +3524,6 @@ msgstr "מבט קדמי."
 
 msgid "Rear View."
 msgstr "מבט אחורי."
-
-msgid "Rotating %s degrees."
-msgstr "הטיה של %s מעלות."
 
 msgid "Display Normal"
 msgstr "הצגה נורמלית"
@@ -4050,6 +3933,9 @@ msgstr "סקריפט מובנה:"
 msgid "Attach Node Script"
 msgstr "חיבור סקריפט למפרק"
 
+msgid "Convert Case"
+msgstr "החלפת מצב רשיות"
+
 msgid "Can't open '%s'. The file could have been moved or deleted."
 msgstr "לא ניתן לפתוח את ”%s“. יתכן שהקובץ הועבר או נמחק."
 
@@ -4092,9 +3978,6 @@ msgstr "פתיחה..."
 msgid "Save All"
 msgstr "לשמור הכול"
 
-msgid "Copy Script Path"
-msgstr "העתקת נתיב הסקריפט"
-
 msgid "History Next"
 msgstr "הבא בהיסטוריה"
 
@@ -4128,17 +4011,8 @@ msgstr "אותיות קטנות"
 msgid "Capitalize"
 msgstr "הגדלת אות ראשונה"
 
-msgid "Standard"
-msgstr "רגיל"
-
 msgid "Pick Color"
 msgstr "בחירת צבע"
-
-msgid "Go to Function"
-msgstr "עבור לפונקציה"
-
-msgid "Convert Case"
-msgstr "החלפת מצב רשיות"
 
 msgid "Delete Line"
 msgstr "מחיקת שורה"
@@ -4169,6 +4043,12 @@ msgstr "החלפת מצב נקודת עצירה"
 
 msgid "Remove All Breakpoints"
 msgstr "הסרת כל נקודות העצירה"
+
+msgid "Go to Function"
+msgstr "עבור לפונקציה"
+
+msgid "Standard"
+msgstr "רגיל"
 
 msgid "An action with the name '%s' already exists."
 msgstr "כבר קיימת פעולה עם השם ”%s“."
@@ -4217,9 +4097,6 @@ msgstr "הנתיב %s אינו תקין. קובץ לא קיים."
 
 msgid "%s is an invalid path. Not in resource path (res://)."
 msgstr "הנתיב %s אינו תקין. אינו בנתיב המשאב (res://)."
-
-msgid "Node Name:"
-msgstr "שם המפרק:"
 
 msgid "Global Variable"
 msgstr "משתנה גלובלי"
@@ -4278,9 +4155,6 @@ msgstr "מאפשר צפייה ועריכה של סצנות תלת־ממד."
 
 msgid "Allows to edit scripts using the integrated script editor."
 msgstr "מאפשר עריכת סקריפטים בעזרת עורך הסקריפטים המובנה."
-
-msgid "Provides built-in access to the Asset Library."
-msgstr "מספק גישה מובנית לספריית המשאבים."
 
 msgid "Allows editing the node hierarchy in the Scene dock."
 msgstr "מאפשר עריכה של היררכיית המפרקים בחלון הסצנה."
@@ -4414,6 +4288,9 @@ msgstr "מאזין לקלט"
 msgid "Filter by Event"
 msgstr "סנן לפי אירוע"
 
+msgid "Reload"
+msgstr "רענון"
+
 msgid "Delete Item"
 msgstr "מחיקת פריט"
 
@@ -4435,44 +4312,8 @@ msgstr "לא זמין"
 msgid "Invalid base path."
 msgstr "נתיב בסיס לא חוקי."
 
-msgid "Reload"
-msgstr "רענון"
-
 msgid "Resave"
 msgstr "שמירה מחדש"
-
-msgid "Add Input"
-msgstr "הוספת קלט"
-
-msgid "Add Input Port"
-msgstr "הוספת פורט כניסה"
-
-msgid "Add Output Port"
-msgstr "הוספת פורט יציאה"
-
-msgid "Remove Input Port"
-msgstr "הסרת פורט כניסה"
-
-msgid "Remove Output Port"
-msgstr "הסרת פורט יציאה"
-
-msgid "Set Frame Color"
-msgstr "הגדר צבע מסגרת"
-
-msgid "Sky"
-msgstr "שמיים"
-
-msgid "Fog"
-msgstr "אובך"
-
-msgid "Add Node"
-msgstr "הוספת מפרק"
-
-msgid "Color function."
-msgstr "פונקציית צבע."
-
-msgid "Vector function."
-msgstr "פונקציה וקטורית."
 
 msgid "[Default]"
 msgstr "[ברירת מחדל]"
@@ -4616,11 +4457,50 @@ msgstr "יש להגדיר או ליצור משאב NavigationMesh כדי שצו�
 msgid "Pose"
 msgstr "פוזה"
 
+msgid "Add Input"
+msgstr "הוספת קלט"
+
+msgid "Add Input Port"
+msgstr "הוספת פורט כניסה"
+
+msgid "Add Output Port"
+msgstr "הוספת פורט יציאה"
+
+msgid "Remove Input Port"
+msgstr "הסרת פורט כניסה"
+
+msgid "Remove Output Port"
+msgstr "הסרת פורט יציאה"
+
+msgid "Set Frame Color"
+msgstr "הגדר צבע מסגרת"
+
+msgid "Sky"
+msgstr "שמיים"
+
+msgid "Fog"
+msgstr "אובך"
+
+msgid "Add Node"
+msgstr "הוספת מפרק"
+
+msgid "Color function."
+msgstr "פונקציית צבע."
+
+msgid "Vector function."
+msgstr "פונקציה וקטורית."
+
+msgid "Invalid source for preview."
+msgstr "מקור לא תקין לתצוגה מקדימה."
+
+msgid "Invalid source for shader."
+msgstr "מקור לא תקין ל-shader."
+
+msgid "Invalid comparison function for that type."
+msgstr "פונקציית השוואה לא חוקית לסוג זה."
+
 msgid "Building Android Project (gradle)"
 msgstr "בניית מיזם אנדרואיד (gradle)"
-
-msgid "Invalid public key for APK expansion."
-msgstr "מפתח ציבורי לא חוקי להרחבת APK."
 
 msgid "Invalid package name:"
 msgstr "שם חבילה לא חוקי:"
@@ -4740,14 +4620,8 @@ msgstr "הדפסת רשתות"
 msgid "Finishing Plot"
 msgstr "מסיים הדפסה"
 
-msgid "On BlendTree node '%s', animation not found: '%s'"
-msgstr "במפרק BlendTree ”%s“, לא נמצאה ההנפשה: ”%s“"
-
-msgid "Animation not found: '%s'"
-msgstr "הנפשה שלא נמצאה: ”%s“"
-
-msgid "Nothing connected to input '%s' of node '%s'."
-msgstr "שום דבר לא מחובר לקלט ”%s“ של המפרק ”%s“."
+msgid "No playback resource set at path: %s."
+msgstr "לא נקבע משאב לניגון בנתיב: %s."
 
 msgid "No root AnimationNode for the graph is set."
 msgstr "לא נקבע שורש AnimationNode עבור הגרף."
@@ -4778,15 +4652,6 @@ msgstr ""
 "ScrollContainer נועד לעבודה עם בקר צאצא יחיד.\n"
 "יש להשתמש במכל כצאצא (VBox, HBox וכו׳), או בבקר ולקבוע את הגודל המינימלי "
 "המותאם אישית באופן ידני."
-
-msgid "Invalid source for preview."
-msgstr "מקור לא תקין לתצוגה מקדימה."
-
-msgid "Invalid source for shader."
-msgstr "מקור לא תקין ל-shader."
-
-msgid "Invalid comparison function for that type."
-msgstr "פונקציית השוואה לא חוקית לסוג זה."
 
 msgid "Constants cannot be modified."
 msgstr "אי אפשר לשנות קבועים."
