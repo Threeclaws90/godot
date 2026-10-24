@@ -61,9 +61,13 @@ private:
 	Ref<Texture2D> texture;
 	ExpandMode expand_mode = EXPAND_KEEP_SIZE;
 	StretchMode stretch_mode = STRETCH_SCALE;
+	bool use_actual_size_anchor_rect = false;
+	bool anchors_dirty = false;
 
 	void _texture_changed();
-
+	void _anchors_changed();
+	void _update_child_anchors(Node* node, bool exclude_self = true);
+	void _gather_child_offsets(Node* node, Dictionary dictionary) const;
 protected:
 	void _notification(int p_what);
 	virtual Size2 get_minimum_size() const override;
@@ -71,7 +75,6 @@ protected:
 #ifndef DISABLE_DEPRECATED
 	bool _set(const StringName &p_name, const Variant &p_value);
 #endif
-
 public:
 	void set_texture(const Ref<Texture2D> &p_tex);
 	Ref<Texture2D> get_texture() const;
@@ -87,6 +90,13 @@ public:
 
 	void set_flip_v(bool p_flip);
 	bool is_flipped_v() const;
+
+	void set_use_actual_size_anchor_rect(bool p_flip);
+	bool is_using_actual_size_anchor_rect() const;
+
+	Rect2 get_actual_texture_rect() const;
+
+	virtual Rect2 get_anchorable_rect() const override;
 
 	PackedStringArray get_configuration_warnings() const override;
 

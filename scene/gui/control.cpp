@@ -676,6 +676,34 @@ bool Control::_property_get_revert(const StringName &p_name, Variant &r_property
 	return false;
 }
 
+void Control::_fill_edge_positions(real_t edge_pos[4]) const
+{
+	Rect2 parent_rect = get_parent_anchorable_rect();
+	for (int i = 0; i < 4; i++) {
+		real_t position = parent_rect.position[i & 1];
+		real_t area = parent_rect.size[i & 1];
+		edge_pos[i] = data.offset[i] + position + (data.anchor[i] * area);
+	}
+}
+
+void Control::_recompute_node(Node* node) {
+	ERR_FAIL_NULL(node);
+	Control* control = Object::cast_to<Control>(node);
+	if (control) {
+		control->_size_changed();
+		control->update_minimum_size();
+		control->queue_redraw();
+		//control->_compute_offsets(Rect2(data.pos_cache, data.size_cache), data.anchor, data.offset);
+		/*control->_notify_transform();
+		control->item_rect_changed(true);
+		control->notification(NOTIFICATION_RESIZED);*/
+	}
+
+	for (int i = 0; i < node->get_child_count(); i++) {
+		_recompute_node(node->get_child(i));
+	}
+}
+
 // Global relations.
 
 Control *Control::get_parent_control() const {
@@ -793,8 +821,9 @@ void Control::set_anchor(Side p_side, real_t p_anchor, bool p_keep_offset, bool 
 
 	Rect2 parent_rect = get_parent_anchorable_rect();
 	real_t parent_range = (p_side == SIDE_LEFT || p_side == SIDE_RIGHT) ? parent_rect.size.x : parent_rect.size.y;
-	real_t previous_pos = data.offset[p_side] + data.anchor[p_side] * parent_range;
-	real_t previous_opposite_pos = data.offset[(p_side + 2) % 4] + data.anchor[(p_side + 2) % 4] * parent_range;
+	real_t parent_pos = (p_side == SIDE_LEFT || p_side == SIDE_RIGHT) ? parent_rect.position.x : parent_rect.position.y;
+	real_t previous_pos = data.offset[p_side] - parent_pos + data.anchor[p_side] * parent_range;
+	real_t previous_opposite_pos = data.offset[(p_side + 2) % 4] - parent_pos + data.anchor[(p_side + 2) % 4] * parent_range;
 
 	data.anchor[p_side] = p_anchor;
 
@@ -849,6 +878,10 @@ void Control::set_anchor_and_offset(Side p_side, real_t p_anchor, real_t p_pos, 
 	ERR_MAIN_THREAD_GUARD;
 	set_anchor(p_side, p_anchor, false, p_push_opposite_anchor);
 	set_offset(p_side, p_pos);
+}
+
+void Control::recompute_all() {
+	_recompute_node(this);
 }
 
 void Control::set_begin(const Point2 &p_point) {
@@ -919,31 +952,35 @@ Control::GrowDirection Control::get_v_grow_direction() const {
 }
 
 void Control::_compute_anchors(Rect2 p_rect, const real_t p_offsets[4], real_t (&r_anchors)[4]) {
-	Size2 parent_rect_size = get_parent_anchorable_rect().size;
+	Rect2 parent_rect = get_parent_anchorable_rect();
+	Size2 parent_rect_size = parent_rect.size;
 	ERR_FAIL_COND(parent_rect_size.x == 0.0);
 	ERR_FAIL_COND(parent_rect_size.y == 0.0);
 
 	real_t x = p_rect.position.x;
+	real_t y = p_rect.position.y;
 	if (is_layout_rtl()) {
 		x = parent_rect_size.x - x - p_rect.size.x;
 	}
 	r_anchors[0] = (x - p_offsets[0]) / parent_rect_size.x;
-	r_anchors[1] = (p_rect.position.y - p_offsets[1]) / parent_rect_size.y;
+	r_anchors[1] = (y - p_offsets[1]) / parent_rect_size.y;
 	r_anchors[2] = (x + p_rect.size.x - p_offsets[2]) / parent_rect_size.x;
-	r_anchors[3] = (p_rect.position.y + p_rect.size.y - p_offsets[3]) / parent_rect_size.y;
+	r_anchors[3] = (y + p_rect.size.y - p_offsets[3]) / parent_rect_size.y;
 }
 
 void Control::_compute_offsets(Rect2 p_rect, const real_t p_anchors[4], real_t (&r_offsets)[4]) {
-	Size2 parent_rect_size = get_parent_anchorable_rect().size;
+	Rect2 parent_rect = get_parent_anchorable_rect();
+	Size2 parent_rect_size = parent_rect.size;
 
 	real_t x = p_rect.position.x;
+	real_t y = p_rect.position.y;
 	if (is_layout_rtl()) {
 		x = parent_rect_size.x - x - p_rect.size.x;
 	}
 	r_offsets[0] = x - (p_anchors[0] * parent_rect_size.x);
-	r_offsets[1] = p_rect.position.y - (p_anchors[1] * parent_rect_size.y);
+	r_offsets[1] = y - (p_anchors[1] * parent_rect_size.y);
 	r_offsets[2] = x + p_rect.size.x - (p_anchors[2] * parent_rect_size.x);
-	r_offsets[3] = p_rect.position.y + p_rect.size.y - (p_anchors[3] * parent_rect_size.y);
+	r_offsets[3] = y + p_rect.size.y - (p_anchors[3] * parent_rect_size.y);
 }
 
 /// Presets and layout modes.
@@ -1551,7 +1588,7 @@ void Control::set_size(const Size2 &p_size, bool p_keep_offsets) {
 #endif // TOOLS_ENABLED
 
 	data.expanded_by_desired_size = false;
-
+	
 	if (p_keep_offsets) {
 		_compute_anchors(Rect2(data.pos_cache, new_size), data.offset, data.anchor);
 	} else {
@@ -2162,10 +2199,7 @@ void Control::_size_changed() {
 
 	real_t edge_pos[4];
 
-	for (int i = 0; i < 4; i++) {
-		real_t area = parent_rect.size[i & 1];
-		edge_pos[i] = data.offset[i] + (data.anchor[i] * area);
-	}
+	_fill_edge_positions(edge_pos);
 
 	Point2 new_pos_cache = Point2(edge_pos[0], edge_pos[1]);
 	Size2 new_size_cache = Point2(edge_pos[2], edge_pos[3]) - new_pos_cache;

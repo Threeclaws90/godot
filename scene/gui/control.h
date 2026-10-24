@@ -430,6 +430,9 @@ protected:
 	bool _property_can_revert(const StringName &p_name) const;
 	bool _property_get_revert(const StringName &p_name, Variant &r_property) const;
 
+	virtual void _fill_edge_positions(real_t edge_pos[4]) const;
+	void _recompute_node(Node* node);
+
 	// Localization
 
 	virtual StringName _get_translation_context_with_override(const StringName &p_context) const override;
@@ -566,6 +569,7 @@ public:
 	void set_offset(Side p_side, real_t p_value);
 	real_t get_offset(Side p_side) const;
 	void set_anchor_and_offset(Side p_side, real_t p_anchor, real_t p_pos, bool p_push_opposite_anchor = true);
+	void recompute_all();
 
 	// TODO: Rename to set_begin/end_offsets ?
 	void set_begin(const Point2 &p_point);
@@ -597,7 +601,7 @@ public:
 	Rect2 get_rect() const;
 	Rect2 get_global_rect() const;
 	Rect2 get_screen_rect() const;
-	Rect2 get_anchorable_rect() const override;
+	virtual Rect2 get_anchorable_rect() const override;
 
 	void set_scale(const Vector2 &p_scale);
 	Vector2 get_scale() const;
