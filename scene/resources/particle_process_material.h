@@ -66,6 +66,7 @@ public:
 		PARAM_RADIAL_VELOCITY,
 		PARAM_DIRECTIONAL_VELOCITY,
 		PARAM_SCALE_OVER_VELOCITY,
+		PARAM_TARGET_VELOCITY,
 		PARAM_MAX
 	};
 
@@ -124,6 +125,7 @@ private:
 		uint64_t collision_mode : 2;
 		uint64_t collision_scale : 1;
 		uint64_t turbulence_enabled : 1;
+		uint64_t attract_target_enabled : 1;
 		uint64_t limiter_curve : 1;
 		uint64_t alpha_curve : 1;
 		uint64_t emission_curve : 1;
@@ -172,6 +174,7 @@ private:
 		mk.attractor_enabled = attractor_interaction_enabled;
 		mk.collision_scale = collision_scale;
 		mk.turbulence_enabled = turbulence_enabled;
+		mk.attract_target_enabled = attract_target;
 		mk.limiter_curve = velocity_limit_curve.is_valid() ? 1 : 0;
 		mk.alpha_curve = alpha_curve.is_valid() ? 1 : 0;
 		mk.emission_curve = emission_curve.is_valid() ? 1 : 0;
@@ -225,6 +228,11 @@ private:
 		StringName scale_3d_min;
 		StringName rotation_3d_min;
 		StringName rotation_velocity_3d_min;
+
+		StringName target_position;
+		StringName target_velocity_min;
+		StringName target_velocity_max;
+		StringName target_deactivation_range;
 
 		StringName initial_linear_velocity_max;
 		StringName initial_angle_max;
@@ -377,6 +385,10 @@ private:
 	Vector3 rotation_velocity_3d_max;
 	Ref<Texture2D> rotation_velocity_3d_curve;
 
+	bool attract_target = false;
+	Vector3 target_position;
+	float target_deactivation_range = 0.05;
+
 	SubEmitterMode sub_emitter_mode;
 	double sub_emitter_frequency = 0.0;
 	int sub_emitter_amount_at_end = 0;
@@ -409,6 +421,15 @@ public:
 
 	void set_velocity_pivot(const Vector3 &p_pivot);
 	Vector3 get_velocity_pivot();
+
+	void set_attract_target(const bool &p_attract_target);
+	bool is_attracting_target() const;
+
+	void set_target_position(const Vector3 &p_target_position);
+	Vector3 get_target_position();
+
+	void set_target_deactivation_range(const float p_target_deactivation_range);
+	float get_target_deactivation_range() const;
 
 	void set_param(Parameter p_param, const Vector2 &p_value);
 	Vector2 get_param(Parameter p_param) const;

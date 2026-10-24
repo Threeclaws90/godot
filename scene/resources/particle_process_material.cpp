@@ -136,6 +136,11 @@ void ParticleProcessMaterial::init_shaders() {
 	shader_names->turbulence_initial_displacement_min = "turbulence_initial_displacement_min";
 	shader_names->turbulence_initial_displacement_max = "turbulence_initial_displacement_max";
 
+	shader_names->target_position = "target_position";
+	shader_names->target_velocity_min = "target_velocity_min";
+	shader_names->target_velocity_max = "target_velocity_max";
+	shader_names->target_deactivation_range = "target_deactivation_range";
+
 	shader_names->gravity = "gravity";
 
 	shader_names->lifetime_randomness = "lifetime_randomness";
@@ -240,6 +245,12 @@ void ParticleProcessMaterial::_update_shader() {
 
 	code += "uniform float initial_angle_min;\n";
 	code += "uniform float initial_angle_max;\n";
+
+	code += "uniform vec3 target_position;\n";
+	code += "uniform float target_velocity_min;\n";
+	code += "uniform float target_velocity_max;\n";
+	code += "uniform float target_deactivation_range;\n";
+
 
 	if (use_scale_3d) {
 		code += "uniform vec3 scale_3d_min;\n";
@@ -582,6 +593,7 @@ void ParticleProcessMaterial::_update_shader() {
 	code += "	float angular_velocity;\n";
 	code += "	float initial_velocity_multiplier;\n";
 	code += "	float directional_velocity;\n";
+	code += "	float target_velocity;\n";
 	code += "	float radial_velocity;\n";
 	code += "	float orbit_velocity;\n";
 	if (!particle_flags[PARTICLE_FLAG_DISABLE_Z] && use_rotation_3d) {
@@ -616,6 +628,7 @@ void ParticleProcessMaterial::_update_shader() {
 	code += "	params.angular_velocity = mix(angular_velocity_min, angular_velocity_max, rand_from_seed(alt_seed));\n";
 	code += "	params.initial_velocity_multiplier = mix(initial_linear_velocity_min, initial_linear_velocity_max, rand_from_seed(alt_seed));\n";
 	code += "	params.directional_velocity = mix(directional_velocity_min, directional_velocity_max, rand_from_seed(alt_seed));\n";
+	code += "	params.target_velocity = mix(target_velocity_min, target_velocity_max, rand_from_seed(alt_seed));\n";
 	code += "	params.radial_velocity = mix(radial_velocity_min, radial_velocity_max, rand_from_seed(alt_seed));\n";
 	code += "	params.orbit_velocity = mix(orbit_velocity_min, orbit_velocity_max, rand_from_seed(alt_seed));\n";
 	if (turbulence_enabled) {
@@ -1051,6 +1064,15 @@ void ParticleProcessMaterial::_update_shader() {
 	if (tex_parameters[PARAM_DIRECTIONAL_VELOCITY].is_valid()) {
 		code += "	controlled_displacement += process_directional_displacement(dynamic_params, lifetime_percent, TRANSFORM, EMISSION_TRANSFORM);\n";
 	}
+	if (attract_target) {
+		code += "		// Apply target velocity.\n";
+		code += "		vec3 original_distance = target_position - calculate_initial_position(params, alt_seed);\n";
+		code += "		vec3 target_distance = target_position - TRANSFORM[3].xyz;\n";
+		code += "		float distance_percent = length(target_distance) / length(original_distance);\n";
+		code += "		CUSTOM.y = max(lifetime_percent, 1.0 - distance_percent) * params.lifetime;\n";
+		code += "		controlled_displacement += normalize(target_distance) * dynamic_params.target_velocity;\n";
+		code += "		\n";
+	}	
 	code += "\n";
 	code += "	process_physical_parameters(physics_params, lifetime_percent);\n";
 	code += "	vec3 force;\n";
@@ -1075,6 +1097,7 @@ void ParticleProcessMaterial::_update_shader() {
 	if (attractor_interaction_enabled) {
 		code += "		force += ATTRACTOR_FORCE;\n";
 	}
+
 	if (particle_flags[PARTICLE_FLAG_DISABLE_Z]) {
 		code += "		force.z = 0.0;\n";
 	}
@@ -1436,6 +1459,42 @@ Vector3 ParticleProcessMaterial::get_velocity_pivot() {
 	return velocity_pivot;
 }
 
+void ParticleProcessMaterial::set_attract_target(const bool& p_attract_target)
+{
+	if (attract_target != p_attract_target) {
+		attract_target = p_attract_target;
+		_queue_shader_change();
+		notify_property_list_changed();
+	}	
+}
+
+bool ParticleProcessMaterial::is_attracting_target() const
+{
+	return attract_target;
+}
+
+void ParticleProcessMaterial::set_target_position(const Vector3& p_target_position)
+{
+	target_position = p_target_position;
+	RenderingServer::get_singleton()->material_set_param(_get_material(), shader_names->target_position, p_target_position);
+}
+
+Vector3 ParticleProcessMaterial::get_target_position()
+{
+	return target_position;
+}
+
+void ParticleProcessMaterial::set_target_deactivation_range(const float p_target_deactivation_range)
+{
+	target_deactivation_range = p_target_deactivation_range;
+	RenderingServer::get_singleton()->material_set_param(_get_material(), shader_names->target_deactivation_range, p_target_deactivation_range);
+}
+
+float ParticleProcessMaterial::get_target_deactivation_range() const
+{
+	return target_deactivation_range;
+}
+
 void ParticleProcessMaterial::set_param(Parameter p_param, const Vector2 &p_value) {
 	set_param_min(p_param, p_value.x);
 	set_param_max(p_param, p_value.y);
@@ -1507,6 +1566,9 @@ void ParticleProcessMaterial::set_param_min(Parameter p_param, float p_value) {
 		} break;
 		case PARAM_DIRECTIONAL_VELOCITY: {
 			RenderingServer::get_singleton()->material_set_param(_get_material(), shader_names->directional_velocity_min, p_value);
+		} break;
+		case PARAM_TARGET_VELOCITY:{
+			RenderingServer::get_singleton()->material_set_param(_get_material(), shader_names->target_velocity_min, p_value);
 		} break;
 		case PARAM_MAX:
 			break; // Can't happen, but silences warning
@@ -1581,6 +1643,9 @@ void ParticleProcessMaterial::set_param_max(Parameter p_param, float p_value) {
 		} break;
 		case PARAM_DIRECTIONAL_VELOCITY: {
 			RenderingServer::get_singleton()->material_set_param(_get_material(), shader_names->directional_velocity_max, p_value);
+		} break;
+			case PARAM_TARGET_VELOCITY:{
+			RenderingServer::get_singleton()->material_set_param(_get_material(), shader_names->target_velocity_max, p_value);
 		} break;
 		case PARAM_MAX:
 			break; // Can't happen, but silences warning
@@ -2498,6 +2563,15 @@ void ParticleProcessMaterial::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_turbulence_enabled"), &ParticleProcessMaterial::get_turbulence_enabled);
 	ClassDB::bind_method(D_METHOD("set_turbulence_enabled", "turbulence_enabled"), &ParticleProcessMaterial::set_turbulence_enabled);
 
+	ClassDB::bind_method(D_METHOD("is_attracting_target"), &ParticleProcessMaterial::is_attracting_target);
+	ClassDB::bind_method(D_METHOD("set_attract_target", "attract_target"), &ParticleProcessMaterial::set_attract_target);
+
+	ClassDB::bind_method(D_METHOD("get_target_position"), &ParticleProcessMaterial::get_target_position);
+	ClassDB::bind_method(D_METHOD("set_target_position", "target_position"), &ParticleProcessMaterial::set_target_position);
+
+	ClassDB::bind_method(D_METHOD("get_target_deactivation_range"), &ParticleProcessMaterial::get_target_deactivation_range);
+	ClassDB::bind_method(D_METHOD("set_target_deactivation_range", "target_deactivation_range"), &ParticleProcessMaterial::set_target_deactivation_range);
+
 	ClassDB::bind_method(D_METHOD("get_turbulence_noise_strength"), &ParticleProcessMaterial::get_turbulence_noise_strength);
 	ClassDB::bind_method(D_METHOD("set_turbulence_noise_strength", "turbulence_noise_strength"), &ParticleProcessMaterial::set_turbulence_noise_strength);
 
@@ -2603,6 +2677,11 @@ void ParticleProcessMaterial::_bind_methods() {
 	ADD_MIN_MAX_PROPERTY("initial_velocity", "0,1000,0.01,or_less,or_greater", PARAM_INITIAL_LINEAR_VELOCITY);
 	ADD_GROUP("Animated Velocity", "");
 	ADD_SUBGROUP("Velocity Limit", "");
+	ADD_SUBGROUP("Target", "target_");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "target_attract", PROPERTY_HINT_GROUP_ENABLE), "set_attract_target", "is_attracting_target");
+	ADD_PROPERTY(PropertyInfo(Variant::VECTOR3, "target_position"), "set_target_position", "get_target_position");
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "target_deactivation_range"), "set_target_deactivation_range", "get_target_deactivation_range");
+	ADD_MIN_MAX_PROPERTY("target_velocity", "0,720,0.01,or_less,or_greater", PARAM_TARGET_VELOCITY);
 	ADD_SUBGROUP("Angular Velocity", "angular_");
 	ADD_MIN_MAX_PROPERTY("angular_velocity", "-720,720,0.01,or_less,or_greater", PARAM_ANGULAR_VELOCITY);
 	ADD_PROPERTYI(PropertyInfo(Variant::OBJECT, "angular_velocity_curve", PROPERTY_HINT_RESOURCE_TYPE, CurveTexture::get_class_static()), "set_param_texture", "get_param_texture", PARAM_ANGULAR_VELOCITY);
