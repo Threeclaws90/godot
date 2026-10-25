@@ -446,8 +446,11 @@ void SceneShaderForwardClustered::ShaderData::_create_pipeline(PipelineKey p_pip
 		} else {
 			blend_state = blend_state_color_opaque;
 
-			// Sorted opaque surfaces are not part of the depth pre-pass, so they must keep the regular depth test and depth write.
-			if (depth_pre_pass_enabled && !(p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_SORTED)) {
+			if (p_pipeline_key.color_pass_flags & PIPELINE_COLOR_PASS_FLAG_SORTED) {
+				// Sorted opaque surfaces are not part of the depth pre-pass. They are already drawn in sorted order,
+				// so every fragment must pass the depth test and overwrite the previous one, while still writing depth.
+				depth_stencil_state.depth_compare_operator = RD::COMPARE_OP_ALWAYS;
+			} else if (depth_pre_pass_enabled) {
 				// We already have a depth from the depth pre-pass, there is no need to write it again.
 				// In addition we can use COMPARE_OP_EQUAL instead of COMPARE_OP_LESS_OR_EQUAL.
 				// This way we can use the early depth test to discard transparent fragments before the fragment shader even starts.
