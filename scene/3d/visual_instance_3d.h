@@ -132,6 +132,7 @@ private:
 	VisibilityRangeFadeMode visibility_range_fade_mode = VISIBILITY_RANGE_FADE_DISABLED;
 
 	float transparency = 0.0f;
+	bool sort_opaque = false;
 
 	float lod_bias = 1.0;
 
@@ -207,6 +208,9 @@ public:
 
 	void set_ignore_occlusion_culling(bool p_enabled);
 	bool is_ignoring_occlusion_culling();
+
+	void set_sort_opaque(bool p_sort_opaque);
+	bool is_sorting_opaque();
 
 	virtual Ref<TriangleMesh> generate_triangle_mesh() const;
 

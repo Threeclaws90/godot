@@ -85,6 +85,10 @@ void RenderGeometryInstanceBase::set_pivot_data(float p_sorting_offset, bool p_u
 	use_aabb_center = p_use_aabb_center;
 }
 
+void RenderGeometryInstanceBase::set_sort_opaque(bool p_sort) {
+	sort_opaque = p_sort;
+}
+
 void RenderGeometryInstanceBase::set_lod_bias(float p_lod_bias) {
 	lod_bias = p_lod_bias;
 }
