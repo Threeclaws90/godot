@@ -487,6 +487,12 @@ void RenderForwardClustered::_render_list_template(RenderingDevice::DrawListID p
 			} break;
 		}
 
+		if constexpr (p_pass_mode != PASS_MODE_COLOR) {
+			if (p_params->sorted_depth_pass) {
+				pipeline_key.color_pass_flags |= SceneShaderForwardClustered::PIPELINE_COLOR_PASS_FLAG_SORTED;
+			}
+		}
+
 		pipeline_key.framebuffer_format_id = framebuffer_format;
 		pipeline_key.wireframe = p_params->force_wireframe;
 		pipeline_key.ubershader = 0;
@@ -2152,8 +2158,20 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 		RID rp_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_OPAQUE, nullptr, RID(), samplers, depth_prepass_uniform_buffer_index);
 
 		bool finish_depth = using_ssao || using_ssil || using_sdfgi || using_voxelgi || ce_pre_opaque_resolved_depth || ce_post_opaque_resolved_depth;
+		BitField<RD::DrawFlags> depth_draw_flags = RD::DrawFlags(needs_pre_resolve ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_ALL);
+
+		if (!render_list[RENDER_LIST_SORTED].elements.is_empty()) {
+			// Sorted surfaces go first and ignore the depth test, so the last one drawn at each pixel owns the depth.
+			// The opaque surfaces drawn afterwards only replace it where they are in front.
+			RID sorted_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_SORTED, nullptr, RID(), samplers, depth_prepass_uniform_buffer_index);
+			RenderListParameters sorted_params(render_list[RENDER_LIST_SORTED].elements.ptr(), render_list[RENDER_LIST_SORTED].element_info.ptr(), render_list[RENDER_LIST_SORTED].elements.size(), reverse_cull, depth_pass_mode, 0, rb_data.is_null(), p_render_data->directional_light_soft_shadows, sorted_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization);
+			sorted_params.sorted_depth_pass = true;
+			_render_list_with_draw_list(&sorted_params, depth_framebuffer, depth_draw_flags, depth_pass_clear, 0.0f, 0u, p_render_data->render_region);
+			depth_draw_flags = RD::DRAW_DEFAULT_ALL;
+		}
+
 		RenderListParameters render_list_params(render_list[RENDER_LIST_OPAQUE].elements.ptr(), render_list[RENDER_LIST_OPAQUE].element_info.ptr(), render_list[RENDER_LIST_OPAQUE].elements.size(), reverse_cull, depth_pass_mode, 0, rb_data.is_null(), p_render_data->directional_light_soft_shadows, rp_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization);
-		_render_list_with_draw_list(&render_list_params, depth_framebuffer, RD::DrawFlags(needs_pre_resolve ? RD::DRAW_DEFAULT_ALL : RD::DRAW_CLEAR_ALL), depth_pass_clear, 0.0f, 0u, p_render_data->render_region);
+		_render_list_with_draw_list(&render_list_params, depth_framebuffer, depth_draw_flags, depth_pass_clear, 0.0f, 0u, p_render_data->render_region);
 
 		RD::get_singleton()->draw_command_end_label();
 
@@ -2236,9 +2254,8 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 			RENDER_TIMESTAMP("Render Sorted Opaque Pass");
 			RD::get_singleton()->draw_command_begin_label("Render Sorted Opaque Pass");
 
-			// Sorted surfaces are not in the depth pre-pass. The SORTED flag makes their pipelines test and write depth normally.
 			RID sorted_uniform_set = _setup_render_pass_uniform_set(RENDER_LIST_SORTED, p_render_data, radiance_texture, samplers, opaque_pass_uniform_buffer_index, true);
-			RenderListParameters render_list_params(render_list[RENDER_LIST_SORTED].elements.ptr(), render_list[RENDER_LIST_SORTED].element_info.ptr(), render_list[RENDER_LIST_SORTED].elements.size(), reverse_cull, PASS_MODE_COLOR, opaque_color_pass_flags | COLOR_PASS_FLAG_SORTED, rb_data.is_null(), p_render_data->directional_light_soft_shadows, sorted_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization);
+			RenderListParameters render_list_params(render_list[RENDER_LIST_SORTED].elements.ptr(), render_list[RENDER_LIST_SORTED].element_info.ptr(), render_list[RENDER_LIST_SORTED].elements.size(), reverse_cull, PASS_MODE_COLOR, opaque_color_pass_flags | (depth_pre_pass ? 0 : COLOR_PASS_FLAG_SORTED), rb_data.is_null(), p_render_data->directional_light_soft_shadows, sorted_uniform_set, get_debug_draw_mode() == RSE::VIEWPORT_DEBUG_DRAW_WIREFRAME, Vector2(), p_render_data->scene_data->lod_distance_multiplier, p_render_data->scene_data->screen_mesh_lod_threshold, p_render_data->scene_data->view_count, 0, base_specialization);
 			_render_list_with_draw_list(&render_list_params, opaque_framebuffer, first_draw_flags, c, 0.0f, 0u, p_render_data->render_region);
 
 			RD::get_singleton()->draw_command_end_label();
