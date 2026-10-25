@@ -487,6 +487,7 @@ public:
 		// sorting
 		float sorting_offset = 0.0;
 		bool use_aabb_center = true;
+		bool sort_opaque = false;
 
 		Vector<Color> lightmap_target_sh; //target is used for incrementally changing the SH over time, this avoids pops in some corner cases and when going interior <-> exterior
 
