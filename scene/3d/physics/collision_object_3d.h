@@ -88,6 +88,9 @@ private:
 	Transform3D debug_shape_old_transform;
 
 	void _update_pickable();
+#ifdef TOOLS_ENABLED
+	void _update_editor_disabled();
+#endif
 
 	bool _are_collision_shapes_visible();
 	void _update_shape_data(uint32_t p_owner);

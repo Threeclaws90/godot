@@ -109,6 +109,10 @@ void CollisionObject3D::_notification(int p_what) {
 
 		case NOTIFICATION_VISIBILITY_CHANGED: {
 			_update_pickable();
+#ifdef TOOLS_ENABLED
+			_update_editor_disabled();
+#endif // TOOLS_ENABLED
+
 		} break;
 
 		case NOTIFICATION_EXIT_WORLD: {
@@ -348,6 +352,19 @@ void CollisionObject3D::_update_pickable() {
 		PhysicsServer3D::get_singleton()->body_set_ray_pickable(rid, pickable);
 	}
 }
+
+#ifdef TOOLS_ENABLED
+
+void CollisionObject3D::_update_editor_disabled() {
+	if (is_visible_in_tree()) {
+		_apply_enabled();
+	} else {
+		_apply_disabled();
+	}
+	
+}
+
+#endif // TOOLS_ENABLED
 
 bool CollisionObject3D::_are_collision_shapes_visible() {
 	return is_inside_tree() && get_tree()->is_debugging_collisions_hint() && !Engine::get_singleton()->is_editor_hint();
