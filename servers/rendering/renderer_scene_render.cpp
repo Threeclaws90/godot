@@ -69,6 +69,9 @@ void RendererSceneRender::CameraData::set_multiview_camera(const Transform3D &p_
 		view_offset[v] = p_offsets[v];
 		view_projection[v] = p_projections[v] * Projection(view_offset[v].inverse());
 	}
+
+	transparency_sort_mode = p_transparency_sort_mode;
+	transparency_sort_axis = p_transparency_sort_axis;
 }
 
 /* Compositor effect API */
