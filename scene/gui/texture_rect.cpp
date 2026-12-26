@@ -228,13 +228,13 @@ void TextureRect::_update_child_anchors(Node* node, bool exclude_self) {
 void TextureRect::_gather_child_offsets(Node* node, Dictionary dictionary) const {
 	Control* control = Object::cast_to<Control>(node);
 	if (control) {
-		PackedFloat32Array data = PackedFloat32Array();
-		data.resize(8);
+		PackedFloat32Array layout_data = PackedFloat32Array();
+		layout_data.resize(8);
 		for (int i = 0; i < 4; i++) {
-			data.set(i, control->get_anchor(Side(i)));
-			data.set(i + 4, control->get_offset(Side(i)));
+			layout_data.set(i, control->get_anchor(Side(i)));
+			layout_data.set(i + 4, control->get_offset(Side(i)));
 		}
-		dictionary[control] = data;
+		dictionary[control] = layout_data;
 	}
 	for (int i = 0; i < node->get_child_count(); i++) {
 		_gather_child_offsets(node->get_child(i), dictionary);
