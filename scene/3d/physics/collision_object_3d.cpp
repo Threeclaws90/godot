@@ -74,7 +74,11 @@ void CollisionObject3D::_notification(int p_what) {
 				_apply_disabled();
 			}
 
-			if (!disabled || (disable_mode != DISABLE_MODE_REMOVE)) {
+#ifdef TOOLS_ENABLED
+			editor_hidden = Engine::get_singleton()->is_editor_hint() && !is_visible_in_tree();
+#endif // TOOLS_ENABLED
+
+			if ((!disabled || (disable_mode != DISABLE_MODE_REMOVE)) && !_is_editor_hidden()) {
 				Ref<World3D> world_ref = get_world_3d();
 				ERR_FAIL_COND(world_ref.is_null());
 				RID space = world_ref->get_space();
@@ -110,9 +114,8 @@ void CollisionObject3D::_notification(int p_what) {
 		case NOTIFICATION_VISIBILITY_CHANGED: {
 			_update_pickable();
 #ifdef TOOLS_ENABLED
-			_update_editor_disabled();
+			_update_editor_hidden();
 #endif // TOOLS_ENABLED
-
 		} break;
 
 		case NOTIFICATION_EXIT_WORLD: {
@@ -130,6 +133,10 @@ void CollisionObject3D::_notification(int p_what) {
 					_space_changed(RID());
 				}
 			}
+
+#ifdef TOOLS_ENABLED
+			editor_hidden = false;
+#endif // TOOLS_ENABLED
 
 			if (disabled && (disable_mode != DISABLE_MODE_REMOVE)) {
 				_apply_enabled();
@@ -275,7 +282,7 @@ void CollisionObject3D::_apply_disabled() {
 void CollisionObject3D::_apply_enabled() {
 	switch (disable_mode) {
 		case DISABLE_MODE_REMOVE: {
-			if (is_inside_tree()) {
+			if (is_inside_tree() && !_is_editor_hidden()) {
 				RID space = get_world_3d()->get_space();
 				if (area) {
 					PhysicsServer3D::get_singleton()->area_set_space(rid, space);
@@ -355,13 +362,32 @@ void CollisionObject3D::_update_pickable() {
 
 #ifdef TOOLS_ENABLED
 
-void CollisionObject3D::_update_editor_disabled() {
-	if (is_visible_in_tree()) {
-		_apply_enabled();
-	} else {
-		_apply_disabled();
+void CollisionObject3D::_update_editor_hidden() {
+	// Hidden collision objects would otherwise block editor raycasts, e.g. when placing objects or painting onto terrain.
+	// Only done in the editor itself, so games run from an editor build behave like exported ones.
+	if (!Engine::get_singleton()->is_editor_hint() || !is_inside_tree() || get_world_3d().is_null()) {
+		return;
 	}
-	
+
+	bool hidden = !is_visible_in_tree();
+	if (hidden == editor_hidden) {
+		return;
+	}
+	editor_hidden = hidden;
+
+	if (!hidden && !is_enabled() && disable_mode == DISABLE_MODE_REMOVE) {
+		// Still removed from the space because the node is disabled.
+		return;
+	}
+
+	// Independent of disable_mode, as only removing the object from the space stops it from blocking raycasts.
+	RID space = hidden ? RID() : get_world_3d()->get_space();
+	if (area) {
+		PhysicsServer3D::get_singleton()->area_set_space(rid, space);
+	} else {
+		PhysicsServer3D::get_singleton()->body_set_space(rid, space);
+	}
+	_space_changed(space);
 }
 
 #endif // TOOLS_ENABLED

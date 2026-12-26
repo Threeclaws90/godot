@@ -88,9 +88,19 @@ private:
 	Transform3D debug_shape_old_transform;
 
 	void _update_pickable();
+
 #ifdef TOOLS_ENABLED
-	void _update_editor_disabled();
-#endif
+	bool editor_hidden = false; // Removed from the space because it is hidden in the editor.
+	void _update_editor_hidden();
+#endif // TOOLS_ENABLED
+
+	_FORCE_INLINE_ bool _is_editor_hidden() const {
+#ifdef TOOLS_ENABLED
+		return editor_hidden;
+#else
+		return false;
+#endif // TOOLS_ENABLED
+	}
 
 	bool _are_collision_shapes_visible();
 	void _update_shape_data(uint32_t p_owner);
