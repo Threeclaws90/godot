@@ -727,6 +727,13 @@ public:
 	FUNCRIDSPLIT(occluder)
 	FUNC3(occluder_set_mesh, RID, const PackedVector3Array &, const PackedInt32Array &)
 
+	/* SORT GROUP */
+	FUNCRIDSPLIT(sort_group)
+	FUNC2(sort_group_set_transform, RID, const Transform3D &)
+	FUNC2(sort_group_set_render_priority, RID, int)
+	FUNC2(sort_group_set_priority_overrides_group, RID, bool)
+	FUNC2(sort_group_set_use_sorting_offset, RID, bool)
+
 #undef server_name
 #undef ServerName
 //from now on, calls forwarded to this singleton
@@ -943,6 +950,7 @@ public:
 	FUNC2(instance_set_scenario, RID, RID)
 	FUNC2(instance_set_layer_mask, RID, uint32_t)
 	FUNC3(instance_set_pivot_data, RID, float, bool)
+	FUNC3(instance_set_sort_group, RID, RID, float)
 	FUNC2(instance_set_transform, RID, const Transform3D &)
 	FUNC2(instance_attach_object_instance_id, RID, ObjectID)
 	FUNC3(instance_set_blend_shape_weight, RID, int, float)

@@ -191,6 +191,78 @@ void RendererSceneCull::occluder_set_mesh(RID p_occluder, const PackedVector3Arr
 	RendererSceneOcclusionCull::get_singleton()->occluder_set_mesh(p_occluder, p_vertices, p_indices);
 }
 
+/* SORT GROUP API */
+
+RID RendererSceneCull::sort_group_allocate() {
+	return sort_group_owner.allocate_rid();
+}
+
+void RendererSceneCull::sort_group_initialize(RID p_rid) {
+	sort_group_owner.initialize_rid(p_rid);
+	SortGroup *sort_group = sort_group_owner.get_or_null(p_rid);
+	// 0 is reserved for instances that are not part of a sort group.
+	sort_group->id = ++sort_group_id_counter;
+	if (sort_group->id == 0) {
+		sort_group->id = ++sort_group_id_counter;
+	}
+}
+
+void RendererSceneCull::sort_group_set_transform(RID p_sort_group, const Transform3D &p_transform) {
+	SortGroup *sort_group = sort_group_owner.get_or_null(p_sort_group);
+	ERR_FAIL_NULL(sort_group);
+
+	if (sort_group->origin == p_transform.origin) {
+		return;
+	}
+	sort_group->origin = p_transform.origin;
+	_sort_group_update_members(sort_group);
+}
+
+void RendererSceneCull::sort_group_set_render_priority(RID p_sort_group, int p_priority) {
+	SortGroup *sort_group = sort_group_owner.get_or_null(p_sort_group);
+	ERR_FAIL_NULL(sort_group);
+
+	sort_group->render_priority = CLAMP(p_priority, RSE::MATERIAL_RENDER_PRIORITY_MIN, RSE::MATERIAL_RENDER_PRIORITY_MAX) - RSE::MATERIAL_RENDER_PRIORITY_MIN;
+	_sort_group_update_members(sort_group);
+}
+
+void RendererSceneCull::sort_group_set_priority_overrides_group(RID p_sort_group, bool p_enable) {
+	SortGroup *sort_group = sort_group_owner.get_or_null(p_sort_group);
+	ERR_FAIL_NULL(sort_group);
+
+	sort_group->priority_overrides_group = p_enable;
+	_sort_group_update_members(sort_group);
+}
+
+void RendererSceneCull::sort_group_set_use_sorting_offset(RID p_sort_group, bool p_enable) {
+	SortGroup *sort_group = sort_group_owner.get_or_null(p_sort_group);
+	ERR_FAIL_NULL(sort_group);
+
+	sort_group->use_sorting_offset = p_enable;
+	_sort_group_update_members(sort_group);
+}
+
+void RendererSceneCull::_sort_group_update_members(SortGroup *p_sort_group) {
+	for (Instance *instance : p_sort_group->members) {
+		_instance_update_sort_group(instance);
+	}
+}
+
+void RendererSceneCull::_instance_update_sort_group(Instance *p_instance) {
+	if (!((1 << p_instance->base_type) & RSE::INSTANCE_GEOMETRY_MASK) || !p_instance->base_data) {
+		return;
+	}
+	InstanceGeometryData *geom = static_cast<InstanceGeometryData *>(p_instance->base_data);
+	ERR_FAIL_NULL(geom->geometry_instance);
+
+	const SortGroup *sort_group = p_instance->sort_group;
+	if (sort_group) {
+		geom->geometry_instance->set_sort_group(sort_group->id, sort_group->origin, sort_group->render_priority, sort_group->priority_overrides_group, sort_group->use_sorting_offset, p_instance->sort_group_order);
+	} else {
+		geom->geometry_instance->set_sort_group(0, Vector3(), 0, false, false, 0.0);
+	}
+}
+
 /* SCENARIO API */
 
 void RendererSceneCull::_instance_pair(Instance *p_A, Instance *p_B) {
@@ -754,6 +826,7 @@ void RendererSceneCull::instance_set_base(RID p_instance, RID p_base) {
 				geom->geometry_instance->set_pivot_data(instance->sorting_offset, instance->use_aabb_center);
 				geom->geometry_instance->set_lod_bias(instance->lod_bias);
 				geom->geometry_instance->set_sort_opaque(instance->sort_opaque);
+				_instance_update_sort_group(instance);
 				geom->geometry_instance->set_transparency(instance->transparency);
 				geom->geometry_instance->set_use_baked_light(instance->baked_light);
 				geom->geometry_instance->set_use_dynamic_gi(instance->dynamic_gi);
@@ -991,6 +1064,30 @@ void RendererSceneCull::instance_set_pivot_data(RID p_instance, float p_sorting_
 		InstanceDecalData *decal = static_cast<InstanceDecalData *>(instance->base_data);
 		RSG::texture_storage->decal_instance_set_sorting_offset(decal->instance, instance->sorting_offset);
 	}
+}
+
+void RendererSceneCull::instance_set_sort_group(RID p_instance, RID p_sort_group, float p_order) {
+	Instance *instance = instance_owner.get_or_null(p_instance);
+	ERR_FAIL_NULL(instance);
+
+	SortGroup *sort_group = nullptr;
+	if (p_sort_group.is_valid()) {
+		sort_group = sort_group_owner.get_or_null(p_sort_group);
+		ERR_FAIL_NULL(sort_group);
+	}
+
+	if (instance->sort_group != sort_group) {
+		if (instance->sort_group) {
+			instance->sort_group->members.erase(instance);
+		}
+		instance->sort_group = sort_group;
+		if (sort_group) {
+			sort_group->members.insert(instance);
+		}
+	}
+	instance->sort_group_order = p_order;
+
+	_instance_update_sort_group(instance);
 }
 
 void RendererSceneCull::instance_geometry_set_transparency(RID p_instance, float p_transparency) {
@@ -4432,6 +4529,15 @@ bool RendererSceneCull::free(RID p_rid) {
 	if (camera_owner.owns(p_rid)) {
 		camera_owner.free(p_rid);
 
+	} else if (sort_group_owner.owns(p_rid)) {
+		SortGroup *sort_group = sort_group_owner.get_or_null(p_rid);
+		for (Instance *instance : sort_group->members) {
+			instance->sort_group = nullptr;
+			instance->sort_group_order = 0.0;
+			_instance_update_sort_group(instance);
+		}
+		sort_group_owner.free(p_rid);
+
 	} else if (scenario_owner.owns(p_rid)) {
 		Scenario *scenario = scenario_owner.get_or_null(p_rid);
 
@@ -4462,6 +4568,7 @@ bool RendererSceneCull::free(RID p_rid) {
 		instance_geometry_set_material_override(p_rid, RID());
 		instance_geometry_set_material_overlay(p_rid, RID());
 		instance_attach_skeleton(p_rid, RID());
+		instance_set_sort_group(p_rid, RID(), 0.0);
 
 		instance->instance_uniforms.free(instance->self);
 		update_dirty_instances(); //in case something changed this

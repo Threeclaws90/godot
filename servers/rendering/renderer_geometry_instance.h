@@ -51,6 +51,7 @@ public:
 	virtual void set_transform(const Transform3D &p_transform, const AABB &p_aabb, const AABB &p_transformed_aabb) = 0;
 	virtual void set_pivot_data(float p_sorting_offset, bool p_use_aabb_center) = 0;
 	virtual void set_sort_opaque(bool p_sort) = 0;
+	virtual void set_sort_group(uint32_t p_id, const Vector3 &p_origin, uint8_t p_priority, bool p_priority_overrides_group, bool p_use_sorting_offset, float p_order) = 0;
 	virtual void set_lod_bias(float p_lod_bias) = 0;
 	virtual void set_layer_mask(uint32_t p_layer_mask) = 0;
 	virtual void set_fade_range(bool p_enable_near, float p_near_begin, float p_near_end, bool p_enable_far, float p_far_begin, float p_far_end) = 0;
@@ -99,6 +100,14 @@ public:
 	bool use_aabb_center = true;
 	bool sort_opaque = false;
 
+	// Sort group. An id of 0 means the instance is not part of a sort group.
+	uint32_t sort_group_id = 0;
+	Vector3 sort_group_origin;
+	uint8_t sort_group_priority = 0; // Stored like material priorities, offset by MATERIAL_RENDER_PRIORITY_MIN.
+	bool sort_group_priority_overrides = false;
+	bool sort_group_use_sorting_offset = false; // If true, sorting_offset is the order inside the group instead of sort_group_order.
+	float sort_group_order = 0.0;
+
 	uint32_t layer_mask = 1;
 
 	bool fade_near = false;
@@ -142,6 +151,7 @@ public:
 	virtual void set_transform(const Transform3D &p_transform, const AABB &p_aabb, const AABB &p_transformed_aabb) override;
 	virtual void set_pivot_data(float p_sorting_offset, bool p_use_aabb_center) override;
 	virtual void set_sort_opaque(bool p_sort) override;
+	virtual void set_sort_group(uint32_t p_id, const Vector3 &p_origin, uint8_t p_priority, bool p_priority_overrides_group, bool p_use_sorting_offset, float p_order) override;
 	virtual void set_lod_bias(float p_lod_bias) override;
 	virtual void set_layer_mask(uint32_t p_layer_mask) override;
 	virtual void set_fade_range(bool p_enable_near, float p_near_begin, float p_near_end, bool p_enable_far, float p_far_begin, float p_far_end) override;

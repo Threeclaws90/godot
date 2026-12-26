@@ -137,6 +137,15 @@ public:
 	virtual void occluder_initialize(RID p_occluder);
 	virtual void occluder_set_mesh(RID p_occluder, const PackedVector3Array &p_vertices, const PackedInt32Array &p_indices);
 
+	/* SORT GROUP API */
+
+	virtual RID sort_group_allocate();
+	virtual void sort_group_initialize(RID p_rid);
+	virtual void sort_group_set_transform(RID p_sort_group, const Transform3D &p_transform);
+	virtual void sort_group_set_render_priority(RID p_sort_group, int p_priority);
+	virtual void sort_group_set_priority_overrides_group(RID p_sort_group, bool p_enable);
+	virtual void sort_group_set_use_sorting_offset(RID p_sort_group, bool p_enable);
+
 	/* VISIBILITY NOTIFIER API */
 
 	RendererSceneOcclusionCull *dummy_occlusion_culling = nullptr;
@@ -412,6 +421,25 @@ public:
 		virtual ~InstanceBaseData() {}
 	};
 
+	struct Instance;
+
+	/* SORT GROUP */
+
+	struct SortGroup {
+		uint32_t id = 0;
+		Vector3 origin;
+		uint8_t render_priority = -RSE::MATERIAL_RENDER_PRIORITY_MIN; // Priority 0, stored like material priorities.
+		bool priority_overrides_group = false;
+		bool use_sorting_offset = false; // Order members by their sorting offset instead of the order given in instance_set_sort_group().
+		HashSet<Instance *> members;
+	};
+
+	mutable RID_Owner<SortGroup, true> sort_group_owner;
+	uint32_t sort_group_id_counter = 0;
+
+	void _instance_update_sort_group(Instance *p_instance);
+	void _sort_group_update_members(SortGroup *p_sort_group);
+
 	struct Instance {
 		RSE::InstanceType base_type;
 		RID base;
@@ -488,6 +516,8 @@ public:
 		float sorting_offset = 0.0;
 		bool use_aabb_center = true;
 		bool sort_opaque = false;
+		SortGroup *sort_group = nullptr;
+		float sort_group_order = 0.0;
 
 		Vector<Color> lightmap_target_sh; //target is used for incrementally changing the SH over time, this avoids pops in some corner cases and when going interior <-> exterior
 
@@ -1042,6 +1072,7 @@ public:
 	virtual void instance_set_scenario(RID p_instance, RID p_scenario);
 	virtual void instance_set_layer_mask(RID p_instance, uint32_t p_mask);
 	virtual void instance_set_pivot_data(RID p_instance, float p_sorting_offset, bool p_use_aabb_center);
+	virtual void instance_set_sort_group(RID p_instance, RID p_sort_group, float p_order);
 	virtual void instance_set_transform(RID p_instance, const Transform3D &p_transform);
 	virtual void instance_attach_object_instance_id(RID p_instance, ObjectID p_id);
 	virtual void instance_set_blend_shape_weight(RID p_instance, int p_shape, float p_weight);

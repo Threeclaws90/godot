@@ -89,6 +89,15 @@ void RenderGeometryInstanceBase::set_sort_opaque(bool p_sort) {
 	sort_opaque = p_sort;
 }
 
+void RenderGeometryInstanceBase::set_sort_group(uint32_t p_id, const Vector3 &p_origin, uint8_t p_priority, bool p_priority_overrides_group, bool p_use_sorting_offset, float p_order) {
+	sort_group_id = p_id;
+	sort_group_origin = p_origin;
+	sort_group_priority = p_priority;
+	sort_group_priority_overrides = p_priority_overrides_group;
+	sort_group_use_sorting_offset = p_use_sorting_offset;
+	sort_group_order = p_order;
+}
+
 void RenderGeometryInstanceBase::set_lod_bias(float p_lod_bias) {
 	lod_bias = p_lod_bias;
 }

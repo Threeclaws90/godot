@@ -518,6 +518,14 @@ public:
 	virtual RID occluder_create() = 0;
 	virtual void occluder_set_mesh(RID p_occluder, const PackedVector3Array &p_vertices, const PackedInt32Array &p_indices) = 0;
 
+	/* SORT GROUP API */
+
+	virtual RID sort_group_create() = 0;
+	virtual void sort_group_set_transform(RID p_sort_group, const Transform3D &p_transform) = 0;
+	virtual void sort_group_set_render_priority(RID p_sort_group, int p_priority) = 0;
+	virtual void sort_group_set_priority_overrides_group(RID p_sort_group, bool p_enable) = 0;
+	virtual void sort_group_set_use_sorting_offset(RID p_sort_group, bool p_enable) = 0;
+
 	/* CAMERA API */
 
 	virtual RID camera_create() = 0;
@@ -734,6 +742,7 @@ public:
 	virtual void instance_set_scenario(RID p_instance, RID p_scenario) = 0;
 	virtual void instance_set_layer_mask(RID p_instance, uint32_t p_mask) = 0;
 	virtual void instance_set_pivot_data(RID p_instance, float p_sorting_offset, bool p_use_aabb_center) = 0;
+	virtual void instance_set_sort_group(RID p_instance, RID p_sort_group, float p_order) = 0;
 	virtual void instance_set_transform(RID p_instance, const Transform3D &p_transform) = 0;
 	virtual void instance_attach_object_instance_id(RID p_instance, ObjectID p_id) = 0;
 	virtual void instance_set_blend_shape_weight(RID p_instance, int p_shape, float p_weight) = 0;

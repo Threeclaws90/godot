@@ -1967,6 +1967,13 @@
 				Sets the per-instance shader uniform on the specified 3D geometry instance. Equivalent to [method GeometryInstance3D.set_instance_shader_parameter].
 			</description>
 		</method>
+		<method name="instance_geometry_set_sort_opaque">
+			<return type="void" />
+			<param index="0" name="instance" type="RID" />
+			<param index="1" name="p_sort_opaque" type="bool" />
+			<description>
+			</description>
+		</method>
 		<method name="instance_geometry_set_transparency">
 			<return type="void" />
 			<param index="0" name="instance" type="RID" />
@@ -2054,6 +2061,15 @@
 			<param index="1" name="scenario" type="RID" />
 			<description>
 				Sets the scenario that the instance is in. The scenario is the 3D world that the objects will be displayed in.
+			</description>
+		</method>
+		<method name="instance_set_sort_group">
+			<return type="void" />
+			<param index="0" name="instance" type="RID" />
+			<param index="1" name="sort_group" type="RID" />
+			<param index="2" name="order" type="float" />
+			<description>
+				Makes the 3D geometry instance a member of the sort group specified by [param sort_group], or removes it from its sort group if [param sort_group] is an empty [RID]. Members with a higher [param order] are drawn on top of other members with the same material render priority. [param order] is ignored if the sort group uses sorting offsets, see [method sort_group_set_use_sorting_offset].
 			</description>
 		</method>
 		<method name="instance_set_surface_override_material">
@@ -3810,6 +3826,45 @@
 			<param index="1" name="radiance_size" type="int" />
 			<description>
 				Sets the [param radiance_size] of the sky specified by the [param sky] RID (in pixels). Equivalent to [member Sky.radiance_size].
+			</description>
+		</method>
+		<method name="sort_group_create">
+			<return type="RID" />
+			<description>
+				Creates a sort group and returns its [RID]. Geometry instances added with [method instance_set_sort_group] are sorted using the group's origin and drawn in a fixed order. Once finished with your RID, you will want to free the RID using the RenderingServer's [method free_rid] method.
+				[b]Note:[/b] The equivalent node is [SortGroup3D].
+			</description>
+		</method>
+		<method name="sort_group_set_priority_overrides_group">
+			<return type="void" />
+			<param index="0" name="sort_group" type="RID" />
+			<param index="1" name="enable" type="bool" />
+			<description>
+				If [param enable] is [code]true[/code], the members' material render priorities are compared against other objects instead of the group's render priority. Equivalent to [member SortGroup3D.priority_overrides_group].
+			</description>
+		</method>
+		<method name="sort_group_set_render_priority">
+			<return type="void" />
+			<param index="0" name="sort_group" type="RID" />
+			<param index="1" name="priority" type="int" />
+			<description>
+				Sets the render priority of the sort group, compared against other sorted and transparent objects. Equivalent to [member SortGroup3D.render_priority].
+			</description>
+		</method>
+		<method name="sort_group_set_transform">
+			<return type="void" />
+			<param index="0" name="sort_group" type="RID" />
+			<param index="1" name="transform" type="Transform3D" />
+			<description>
+				Sets the transform of the sort group. Its origin is used as the depth of all members.
+			</description>
+		</method>
+		<method name="sort_group_set_use_sorting_offset">
+			<return type="void" />
+			<param index="0" name="sort_group" type="RID" />
+			<param index="1" name="enable" type="bool" />
+			<description>
+				If [param enable] is [code]true[/code], members of the sort group are ordered by their sorting offset (see [method instance_set_pivot_data]) instead of the order passed to [method instance_set_sort_group]. Equivalent to [member SortGroup3D.sort_mode] being [constant SortGroup3D.SORT_MODE_SORT_OFFSET].
 			</description>
 		</method>
 		<method name="spot_light_create">

@@ -262,6 +262,7 @@
 #include "scene/3d/retarget_modifier_3d.h"
 #include "scene/3d/skeleton_3d.h"
 #include "scene/3d/skeleton_modifier_3d.h"
+#include "scene/3d/sort_group_3d.h"
 #include "scene/3d/spline_ik_3d.h"
 #include "scene/3d/spring_bone_collision_3d.h"
 #include "scene/3d/spring_bone_collision_capsule_3d.h"
@@ -748,6 +749,7 @@ void register_scene_types() {
 	GDREGISTER_CLASS(Path3D);
 	GDREGISTER_CLASS(PathFollow3D);
 	GDREGISTER_CLASS(VisibleOnScreenNotifier3D);
+	GDREGISTER_CLASS(SortGroup3D);
 	GDREGISTER_CLASS(VisibleOnScreenEnabler3D);
 	GDREGISTER_CLASS(WorldEnvironment);
 	GDREGISTER_CLASS(FogVolume);

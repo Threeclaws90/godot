@@ -2833,6 +2833,14 @@ void RenderingServer::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("occluder_create"), &RenderingServer::occluder_create);
 	ClassDB::bind_method(D_METHOD("occluder_set_mesh", "occluder", "vertices", "indices"), &RenderingServer::occluder_set_mesh);
 
+	/* SORT GROUP */
+
+	ClassDB::bind_method(D_METHOD("sort_group_create"), &RenderingServer::sort_group_create);
+	ClassDB::bind_method(D_METHOD("sort_group_set_transform", "sort_group", "transform"), &RenderingServer::sort_group_set_transform);
+	ClassDB::bind_method(D_METHOD("sort_group_set_render_priority", "sort_group", "priority"), &RenderingServer::sort_group_set_render_priority);
+	ClassDB::bind_method(D_METHOD("sort_group_set_priority_overrides_group", "sort_group", "enable"), &RenderingServer::sort_group_set_priority_overrides_group);
+	ClassDB::bind_method(D_METHOD("sort_group_set_use_sorting_offset", "sort_group", "enable"), &RenderingServer::sort_group_set_use_sorting_offset);
+
 	/* CAMERA */
 
 	ClassDB::bind_method(D_METHOD("camera_create"), &RenderingServer::camera_create);
@@ -3225,6 +3233,7 @@ void RenderingServer::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("instance_set_scenario", "instance", "scenario"), &RenderingServer::instance_set_scenario);
 	ClassDB::bind_method(D_METHOD("instance_set_layer_mask", "instance", "mask"), &RenderingServer::instance_set_layer_mask);
 	ClassDB::bind_method(D_METHOD("instance_set_pivot_data", "instance", "sorting_offset", "use_aabb_center"), &RenderingServer::instance_set_pivot_data);
+	ClassDB::bind_method(D_METHOD("instance_set_sort_group", "instance", "sort_group", "order"), &RenderingServer::instance_set_sort_group);
 	ClassDB::bind_method(D_METHOD("instance_set_transform", "instance", "transform"), &RenderingServer::instance_set_transform);
 	ClassDB::bind_method(D_METHOD("instance_attach_object_instance_id", "instance", "id"), &RenderingServer::instance_attach_object_instance_id);
 	ClassDB::bind_method(D_METHOD("instance_set_blend_shape_weight", "instance", "shape", "weight"), &RenderingServer::instance_set_blend_shape_weight);

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="SortGroup3D" inherits="Node3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../class.xsd">
+	<brief_description>
+		Sorts its descendant geometry instances as one unit, using a fixed draw order inside the group.
+	</brief_description>
+	<description>
+		All [GeometryInstance3D] descendants of a [SortGroup3D] are sorted using the depth of the group's origin instead of their own depth. Inside the group, they are drawn in a fixed order decided by [member sort_mode], so their order does not change with the camera angle. This is useful for characters built from several flat sprite meshes, such as a head, arms and hands, that must always overlap in the same way.
+		Members are sorted by material render priority first and by [member sort_mode] second. The group itself is placed among other sorted and transparent objects using [member render_priority], unless [member priority_overrides_group] is enabled.
+		If a [GeometryInstance3D] has several [SortGroup3D] ancestors, it belongs to the nearest one only.
+		Sorted surfaces don't use the depth test against each other, so the last surface drawn at a pixel is always visible. Opaque geometry that is not sorted is still drawn in front of a group where it is closer to the camera.
+		[b]Note:[/b] Only supported when using the Forward+ renderer. Only sorted opaque surfaces (see [member force_sort_opaque] and [member GeometryInstance3D.sort_opaque]) and transparent surfaces are affected.
+	</description>
+	<tutorials>
+	</tutorials>
+	<members>
+		<member name="force_sort_opaque" type="bool" setter="set_force_sort_opaque" getter="is_forcing_sort_opaque" default="true">
+			If [code]true[/code], all members are drawn as if [member GeometryInstance3D.sort_opaque] was enabled, and that property is hidden in the members' inspector. The members' own [member GeometryInstance3D.sort_opaque] values are kept and used again when this is disabled.
+			If [code]false[/code], opaque members that don't enable [member GeometryInstance3D.sort_opaque] themselves are drawn as regular opaque geometry, and the group has no visible effect on them.
+		</member>
+		<member name="priority_overrides_group" type="bool" setter="set_priority_overrides_group" getter="is_priority_overriding_group" default="false">
+			If [code]false[/code], the members' material render priorities ([member Material.render_priority]) only affect the order inside the group, and [member render_priority] places the group among other objects.
+			If [code]true[/code], the members' material render priorities are compared against other sorted and transparent objects as if the members were not grouped, and [member render_priority] is ignored. Members still use the group's depth and are drawn together with other members of the same priority.
+		</member>
+		<member name="render_priority" type="int" setter="set_render_priority" getter="get_render_priority" default="0">
+			The render priority of the whole group, compared against the material render priority of other sorted and transparent objects. Groups and objects with a higher priority are drawn on top, regardless of depth. Only used if [member priority_overrides_group] is [code]false[/code].
+		</member>
+		<member name="sort_mode" type="int" setter="set_sort_mode" getter="get_sort_mode" enum="SortGroup3D.SortMode" default="0">
+			Decides the draw order of members with the same material render priority.
+		</member>
+	</members>
+	<constants>
+		<constant name="SORT_MODE_SORT_OFFSET" value="0" enum="SortMode">
+			Members are ordered by [member VisualInstance3D.sorting_offset]. Members with a higher offset are drawn on top. Offsets set directly with [method RenderingServer.instance_set_pivot_data] are used as well.
+		</constant>
+		<constant name="SORT_MODE_NODE_ORDER" value="1" enum="SortMode">
+			Members are ordered by their position in the scene tree. Members that come later in the tree are drawn on top.
+		</constant>
+	</constants>
+</class>

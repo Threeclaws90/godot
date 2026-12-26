@@ -972,7 +972,14 @@ void RenderForwardClustered::_fill_render_list(RenderListType p_render_list, con
 	for (int i = 0; i < (int)p_render_data->instances->size(); i++) {
 		GeometryInstanceForwardClustered *inst = static_cast<GeometryInstanceForwardClustered *>((*p_render_data->instances)[i]);
 
-		if (p_render_data->scene_data->transparency_sort_mode == RSE::TRANSPARENCY_SORT_DEPTH && !p_render_data->scene_data->cam_orthogonal) {
+		if (inst->sort_group_id != 0) {
+			// Members of a sort group share the depth of the group's origin. Their sorting offset is only used for the order inside the group.
+			if (p_render_data->scene_data->transparency_sort_mode == RSE::TRANSPARENCY_SORT_DEPTH && !p_render_data->scene_data->cam_orthogonal) {
+				inst->depth = p_render_data->scene_data->cam_transform.origin.distance_to(inst->sort_group_origin);
+			} else {
+				inst->depth = sort_plane.distance_to(inst->sort_group_origin);
+			}
+		} else if (p_render_data->scene_data->transparency_sort_mode == RSE::TRANSPARENCY_SORT_DEPTH && !p_render_data->scene_data->cam_orthogonal) {
 			Vector3 center = inst->use_aabb_center ? inst->transformed_aabb.get_center() : inst->transform.origin;
 			inst->depth = p_render_data->scene_data->cam_transform.origin.distance_to(center) - inst->sorting_offset;
 		} else {
@@ -1932,8 +1939,8 @@ void RenderForwardClustered::_render_scene(RenderDataRD *p_render_data, const Co
 	_fill_render_list(RENDER_LIST_OPAQUE, p_render_data, PASS_MODE_COLOR, using_sdfgi, using_sdfgi || using_voxelgi, using_motion_pass);
 	render_list[RENDER_LIST_OPAQUE].sort_by_key();
 	render_list[RENDER_LIST_MOTION].sort_by_key();
-	render_list[RENDER_LIST_SORTED].sort_by_reverse_depth_and_priority();
-	render_list[RENDER_LIST_ALPHA].sort_by_reverse_depth_and_priority();
+	render_list[RENDER_LIST_SORTED].sort_by_priority_depth_and_group();
+	render_list[RENDER_LIST_ALPHA].sort_by_priority_depth_and_group();
 
 	int *render_info = p_render_data->render_info ? p_render_data->render_info->info[RSE::VIEWPORT_RENDER_INFO_TYPE_VISIBLE] : (int *)nullptr;
 	_fill_instance_data(RENDER_LIST_OPAQUE, render_info);

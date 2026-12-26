@@ -34,6 +34,7 @@
 #include "servers/rendering/rendering_server_enums.h"
 
 class Material;
+class SortGroup3D;
 class TriangleMesh;
 
 class VisualInstance3D : public Node3D {
@@ -133,6 +134,7 @@ private:
 
 	float transparency = 0.0f;
 	bool sort_opaque = false;
+	SortGroup3D *sort_group = nullptr; // Nearest SortGroup3D ancestor, if any.
 
 	float lod_bias = 1.0;
 
@@ -147,7 +149,11 @@ private:
 
 	const StringName *_instance_uniform_get_remap(const StringName &p_name) const;
 
+	void _update_effective_sort_opaque();
+
 protected:
+	void _notification(int p_what);
+
 	bool _set(const StringName &p_name, const Variant &p_value);
 	bool _get(const StringName &p_name, Variant &r_ret) const;
 	void _get_property_list(List<PropertyInfo> *p_list) const;
@@ -211,6 +217,9 @@ public:
 
 	void set_sort_opaque(bool p_sort_opaque);
 	bool is_sorting_opaque();
+
+	// Called by SortGroup3D when a setting that affects its members changes.
+	void _update_sort_group_state();
 
 	virtual Ref<TriangleMesh> generate_triangle_mesh() const;
 

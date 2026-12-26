@@ -722,15 +722,54 @@ private:
 			sorter.sort(elements.ptr(), elements.size());
 		}
 
-		struct SortByReverseDepthAndPriority {
+		// Sorts by (outer priority, reverse depth, sort group, inner priority, group order) and breaks remaining ties
+		// so the order stays stable between frames. Members of a sort group use the group's render priority as outer
+		// priority and their material priority as inner priority, unless the group lets material priorities override it.
+		struct SortByPriorityDepthAndGroup {
+			_FORCE_INLINE_ static bool uses_inner_priority(const GeometryInstanceForwardClustered *p_inst) {
+				return p_inst->sort_group_id != 0 && !p_inst->sort_group_priority_overrides;
+			}
+
+			_FORCE_INLINE_ static float get_group_order(const GeometryInstanceForwardClustered *p_inst) {
+				return p_inst->sort_group_use_sorting_offset ? p_inst->sorting_offset : p_inst->sort_group_order;
+			}
+
 			_FORCE_INLINE_ bool operator()(const GeometryInstanceSurfaceDataCache *A, const GeometryInstanceSurfaceDataCache *B) const {
-				return (A->sort.priority == B->sort.priority) ? (A->owner->depth > B->owner->depth) : (A->sort.priority < B->sort.priority);
+				const GeometryInstanceForwardClustered *a = A->owner;
+				const GeometryInstanceForwardClustered *b = B->owner;
+				const bool a_inner = uses_inner_priority(a);
+				const bool b_inner = uses_inner_priority(b);
+
+				const uint32_t a_outer_priority = a_inner ? a->sort_group_priority : uint32_t(A->sort.priority);
+				const uint32_t b_outer_priority = b_inner ? b->sort_group_priority : uint32_t(B->sort.priority);
+				if (a_outer_priority != b_outer_priority) {
+					return a_outer_priority < b_outer_priority;
+				}
+				if (a->depth != b->depth) {
+					return a->depth > b->depth;
+				}
+				if (a->sort_group_id != b->sort_group_id) {
+					return a->sort_group_id < b->sort_group_id;
+				}
+				const uint32_t a_inner_priority = a_inner ? uint32_t(A->sort.priority) : 0;
+				const uint32_t b_inner_priority = b_inner ? uint32_t(B->sort.priority) : 0;
+				if (a_inner_priority != b_inner_priority) {
+					return a_inner_priority < b_inner_priority;
+				}
+				const float a_order = get_group_order(a);
+				const float b_order = get_group_order(b);
+				if (a_order != b_order) {
+					return a_order < b_order;
+				}
+				if (a != b) {
+					return a < b;
+				}
+				return A->sort.surface_index < B->sort.surface_index;
 			}
 		};
 
-		void sort_by_reverse_depth_and_priority() { //used for alpha
-
-			SortArray<GeometryInstanceSurfaceDataCache *, SortByReverseDepthAndPriority> sorter;
+		void sort_by_priority_depth_and_group() { // Used for alpha and sorted opaque.
+			SortArray<GeometryInstanceSurfaceDataCache *, SortByPriorityDepthAndGroup> sorter;
 			sorter.sort(elements.ptr(), elements.size());
 		}
 

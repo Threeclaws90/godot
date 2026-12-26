@@ -35,6 +35,7 @@ STATIC_ASSERT_INCOMPLETE_TYPE(class, RenderingServer);
 #include "core/object/callable_mp.h"
 #include "core/object/class_db.h"
 #include "core/os/os.h"
+#include "scene/3d/sort_group_3d.h"
 #include "scene/main/scene_tree.h"
 #include "scene/resources/material.h"
 #include "servers/rendering/rendering_server.h"
@@ -511,12 +512,46 @@ bool GeometryInstance3D::is_ignoring_occlusion_culling() {
 
 void GeometryInstance3D::set_sort_opaque(bool p_sort_opaque) {
 	sort_opaque = p_sort_opaque;
-	RS::get_singleton()->instance_geometry_set_sort_opaque(get_instance(), p_sort_opaque);
+	_update_effective_sort_opaque();
 }
 
-bool GeometryInstance3D::is_sorting_opaque()
-{
+bool GeometryInstance3D::is_sorting_opaque() {
 	return sort_opaque;
+}
+
+void GeometryInstance3D::_update_effective_sort_opaque() {
+	// A sort group that forces sorting overrides the instance's own setting without changing it.
+	bool effective = sort_opaque || (sort_group && sort_group->is_forcing_sort_opaque());
+	RS::get_singleton()->instance_geometry_set_sort_opaque(get_instance(), effective);
+}
+
+void GeometryInstance3D::_update_sort_group_state() {
+	_update_effective_sort_opaque();
+	notify_property_list_changed();
+}
+
+void GeometryInstance3D::_notification(int p_what) {
+	switch (p_what) {
+		case NOTIFICATION_ENTER_TREE: {
+			// Join the nearest SortGroup3D ancestor, so nested groups take precedence over outer ones.
+			for (Node *parent = get_parent(); parent; parent = parent->get_parent()) {
+				sort_group = Object::cast_to<SortGroup3D>(parent);
+				if (sort_group) {
+					sort_group->_register_member(this);
+					_update_sort_group_state();
+					break;
+				}
+			}
+		} break;
+
+		case NOTIFICATION_EXIT_TREE: {
+			if (sort_group) {
+				sort_group->_unregister_member(this);
+				sort_group = nullptr;
+				_update_sort_group_state();
+			}
+		} break;
+	}
 }
 
 Ref<TriangleMesh> GeometryInstance3D::generate_triangle_mesh() const {
@@ -552,6 +587,10 @@ PackedStringArray GeometryInstance3D::get_configuration_warnings() const {
 void GeometryInstance3D::_validate_property(PropertyInfo &p_property) const {
 	if (p_property.name == "sorting_offset" || p_property.name == "sorting_use_aabb_center") {
 		p_property.usage = PROPERTY_USAGE_DEFAULT;
+	}
+	if (p_property.name == "sort_opaque" && sort_group && sort_group->is_forcing_sort_opaque()) {
+		// Still stored, so the instance's own value is restored when the group stops forcing it.
+		p_property.usage = PROPERTY_USAGE_NO_EDITOR;
 	}
 }
 
