@@ -891,9 +891,8 @@ void Control::set_anchor(Side p_side, real_t p_anchor, bool p_keep_offset, bool 
 
 	Rect2 parent_rect = get_parent_anchorable_rect();
 	real_t parent_range = (p_side == SIDE_LEFT || p_side == SIDE_RIGHT) ? parent_rect.size.x : parent_rect.size.y;
-	real_t parent_pos = (p_side == SIDE_LEFT || p_side == SIDE_RIGHT) ? parent_rect.position.x : parent_rect.position.y;
-	real_t previous_pos = data.offset[p_side] - parent_pos + data.anchor[p_side] * parent_range;
-	real_t previous_opposite_pos = data.offset[(p_side + 2) % 4] - parent_pos + data.anchor[(p_side + 2) % 4] * parent_range;
+	real_t previous_pos = data.offset[p_side] + data.anchor[p_side] * parent_range;
+	real_t previous_opposite_pos = data.offset[(p_side + 2) % 4] + data.anchor[(p_side + 2) % 4] * parent_range;
 
 	data.anchor[p_side] = p_anchor;
 
@@ -1052,6 +1051,10 @@ void Control::_compute_layout_rect(Rect2 p_rect, bool p_keep_offsets) {
 	if (is_layout_rtl()) {
 		x = parent_rect.size.x + (parent_rect.position.x * 2) - x - p_rect.size.x;
 	}
+
+	// _fill_edge_positions() places the edges relative to the parent's anchorable rect position, so remove it here.
+	x -= parent_rect.position.x;
+	y -= parent_rect.position.y;
 
 	if (p_keep_offsets) {
 		data.anchor[0] = (x - data.offset[0]) / parent_rect.size.x;
